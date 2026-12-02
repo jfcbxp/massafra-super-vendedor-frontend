@@ -12,8 +12,8 @@ vi.mock('axios', () => ({
           headers: {
             common: {
               'Content-Type': config?.headers?.['Content-Type'] || 'application/json',
-              'ngrok-skip-browser-warning': config?.headers?.['ngrok-skip-browser-warning'] || '24002023',
-              Authorization: config?.headers?.Authorization || undefined,
+              'ngrok-skip-browser-warning': config?.headers?.['ngrok-skip-browser-warning'],
+              Authorization: config?.headers?.Authorization,
             },
           },
           timeout: config?.timeout || 20000,
@@ -29,6 +29,8 @@ vi.mock('axios', () => ({
 
 describe('HTTP Service', () => {
   beforeEach(() => {
+    vi.unstubAllEnvs();
+    vi.stubEnv('EXPO_PUBLIC_API_URL', '');
     vi.clearAllMocks();
   });
 
@@ -42,7 +44,13 @@ describe('HTTP Service', () => {
     expect(client.defaults.headers.common['Content-Type']).toBe('application/json');
   });
 
-  it('should set ngrok-skip-browser-warning header', () => {
+  it('should omit the ngrok bypass header for non-ngrok APIs', () => {
+    const client = http();
+    expect(client.defaults.headers.common['ngrok-skip-browser-warning']).toBeUndefined();
+  });
+
+  it('should set the ngrok bypass header for ngrok APIs', () => {
+    vi.stubEnv('EXPO_PUBLIC_API_URL', 'https://example.ngrok-free.app/super-vendedor');
     const client = http();
     expect(client.defaults.headers.common['ngrok-skip-browser-warning']).toBe('24002023');
   });

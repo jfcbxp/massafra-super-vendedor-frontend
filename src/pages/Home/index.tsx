@@ -67,6 +67,13 @@ export default function Home({ navigation }: Properties) {
                             navigation.navigate('Billing');
                         }}
                     />
+                    <NavigationButton
+                        title="Orçamento"
+                        icon="shopping-cart"
+                        onPress={() => {
+                            navigation.navigate('Quote');
+                        }}
+                    />
                 </View>
                 <View style={styles.bottom}>
                     <Container title="Apuração" onReload={reload} disabled={meta ? true : false}>

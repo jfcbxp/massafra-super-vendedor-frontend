@@ -4,4 +4,5 @@ export type StackParams = {
     Wallet: undefined
     Scheduling: undefined
     Billing: undefined
+    Quote: undefined
 }

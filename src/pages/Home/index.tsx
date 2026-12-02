@@ -45,21 +45,7 @@ export default function Home({ navigation }: Properties) {
         <View style={styles.container}>
             <HomeHeader type={meta?.tipoVendedor} />
             <View style={styles.body}>
-                <View style={styles.navigator}>
-                    <NavigationButton
-                        title="Agendamento"
-                        icon="schedule"
-                        onPress={() => {
-                            navigation.navigate('Scheduling');
-                        }}
-                    />
-                    <NavigationButton
-                        title="Carteira"
-                        icon="check-box"
-                        onPress={() => {
-                            navigation.navigate('Wallet');
-                        }}
-                    />
+                <View style={styles.navigator} testID="home-navigation">
                     <NavigationButton
                         title="Faturamento"
                         icon="bar-chart"

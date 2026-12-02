@@ -70,6 +70,47 @@ describe('Quote creation', () => {
         visitAuthenticatedApp();
     });
 
+    it('centers the remaining home shortcuts above the sales summary', () => {
+        const assertHomeLayout = () => {
+            cy.get('[data-testid="nav-button-agendamento"]').should('not.exist');
+            cy.get('[data-testid="nav-button-carteira"]').should('not.exist');
+            cy.get('[data-testid="nav-button-faturamento"]').should('be.visible');
+            cy.get('[data-testid="nav-button-orçamento"]').should('be.visible');
+
+            cy.get('[data-testid="home-navigation"]').then(($navigation) => {
+                const navigation = $navigation[0];
+                const billing = navigation.querySelector('[data-testid="nav-button-faturamento"]');
+                const quote = navigation.querySelector('[data-testid="nav-button-orçamento"]');
+                expect(billing).not.to.be.null;
+                expect(quote).not.to.be.null;
+                if (!billing || !quote) {
+                    throw new Error('Expected both remaining Home shortcuts to be rendered.');
+                }
+
+                const navigationBounds = navigation.getBoundingClientRect();
+                const groupCenter =
+                    (billing.getBoundingClientRect().left + quote.getBoundingClientRect().right) / 2;
+                expect(groupCenter).to.be.closeTo(
+                    (navigationBounds.left + navigationBounds.right) / 2,
+                    1,
+                );
+            });
+
+            cy.contains('Apuração').then(($title) => {
+                const titleTop = $title[0].getBoundingClientRect().top;
+                cy.get('[data-testid="home-navigation"]').then(($navigation) => {
+                    const gap =
+                        titleTop - $navigation[0].getBoundingClientRect().bottom;
+                    expect(gap).to.be.within(0, 48);
+                });
+            });
+        };
+
+        assertHomeLayout();
+        cy.viewport(375, 640);
+        assertHomeLayout();
+    });
+
     it('creates a quote for a selected customer and product', () => {
         cy.contains('Orçamento').click();
         cy.contains('Novo orçamento').should('be.visible');
@@ -91,8 +132,9 @@ describe('Quote creation', () => {
         cy.get('[data-testid="quote-product-P001"]').should('contain.text', 'Disponível 8');
         cy.get('[aria-label="Adicionar Anel de prata"]').click();
         cy.get('[data-testid="quote-add-product-P001"]')
-            .should('contain.text', 'NO ORÇAMENTO · 1')
+            .should('contain.text', '1')
             .and('have.css', 'background-color', 'rgb(36, 122, 75)');
+        cy.get('[data-testid="quote-submit"]').should('be.visible');
         cy.get('[data-testid="quote-close-product-modal"]').click();
         cy.get('[data-testid="quote-submit"]').click();
 
@@ -189,7 +231,7 @@ describe('Quote creation', () => {
         cy.get('[data-testid="quote-search-products"]').click();
         cy.get('[data-testid="quote-product-P001"]').should('be.visible');
         cy.get('[aria-label="Adicionar Anel de prata"]').click();
-        cy.get('[data-testid="quote-add-product-P001"]').should('contain.text', 'NO ORÇAMENTO · 1');
+        cy.get('[data-testid="quote-add-product-P001"]').should('contain.text', '1');
         cy.get('[data-testid="quote-close-product-modal"]').click();
         cy.get('[data-testid="quote-submit"]').click();
 

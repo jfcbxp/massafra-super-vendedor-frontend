@@ -22,7 +22,11 @@ import { QuoteResponse } from '../../models/quote.response.model';
 import { StackParams } from '../../types/stack.params';
 import { useQuoteService } from '../../services/quote.service';
 import { colors } from '../../theme/colors';
-import { QUOTE_HEADER_HEIGHT, QuoteStyles as styles } from './styles';
+import {
+    QUOTE_FOOTER_HEIGHT,
+    QUOTE_HEADER_HEIGHT,
+    QuoteStyles as styles,
+} from './styles';
 
 interface Properties extends StackScreenProps<StackParams, 'Quote'> {}
 
@@ -42,12 +46,20 @@ const quantity = new Intl.NumberFormat('pt-BR', {
 
 const documentDigits = (document: string) => document.replace(/\D/g, '');
 
+const customerInitials = (name: string) =>
+    name
+        .trim()
+        .split(/\s+/)
+        .slice(0, 2)
+        .map((part) => part.charAt(0))
+        .join('')
+        .toUpperCase();
+
 export default function Quote({ navigation }: Properties) {
     const quoteService = useQuoteService();
     const { width, height } = useWindowDimensions();
     const viewportHeight =
         Platform.OS === 'web' && typeof window !== 'undefined' ? window.innerHeight : height;
-    const scrollMaxHeight = Math.max(0, viewportHeight - QUOTE_HEADER_HEIGHT);
     const isWide = width >= 760;
     const [document, setDocument] = useState('');
     const [customerPage, setCustomerPage] = useState<PageResponse<Costumer>>();
@@ -67,6 +79,12 @@ export default function Quote({ navigation }: Properties) {
     const [createdQuote, setCreatedQuote] = useState<QuoteResponse>();
 
     const total = lines.reduce((sum, line) => sum + line.product.preco * line.quantity, 0);
+    const showFooter = lines.length > 0 && !createdQuote;
+    const activeStep = lines.length > 0 ? 3 : 2;
+    const scrollMaxHeight = Math.max(
+        0,
+        viewportHeight - QUOTE_HEADER_HEIGHT - (showFooter ? QUOTE_FOOTER_HEIGHT : 0),
+    );
 
     const findCustomer = async (page = 0) => {
         const search = document.trim();
@@ -199,17 +217,63 @@ export default function Quote({ navigation }: Properties) {
     return (
         <View style={styles.container}>
             <View style={styles.header}>
-                <Pressable
-                    accessibilityRole="button"
-                    accessibilityLabel="Voltar para a home"
-                    onPress={() => navigation.goBack()}
-                    style={styles.backButton}
-                >
-                    <Icon name="arrow-back" size={24} color={colors.surface} />
-                </Pressable>
-                <View style={styles.headerText}>
-                    <Text style={styles.headerTitle}>Novo orçamento</Text>
-                    <Text style={styles.headerSubtitle}>Cliente opcional · selecione os produtos</Text>
+                <View style={styles.headerTop}>
+                    <Pressable
+                        accessibilityRole="button"
+                        accessibilityLabel="Voltar para a home"
+                        onPress={() => navigation.goBack()}
+                        style={styles.backButton}
+                    >
+                        <Icon name="arrow-back" size={22} color={colors.surface} />
+                    </Pressable>
+                    <View style={styles.headerText}>
+                        <Text style={styles.headerTitle}>Novo orçamento</Text>
+                        <Text style={styles.headerSubtitle}>Monte sua proposta em poucos passos</Text>
+                    </View>
+                    <View style={styles.draftBadge}>
+                        <Icon name="edit-note" size={15} color={colors.surface} />
+                        <Text style={styles.draftBadgeText}>NOVO</Text>
+                    </View>
+                </View>
+                <View style={styles.progressRow}>
+                    {['Cliente', 'Produtos', 'Revisão'].map((label, index) => {
+                        const step = index + 1;
+                        const complete = step < activeStep;
+                        const current = step === activeStep;
+                        return (
+                            <View key={label} style={styles.progressItem}>
+                                <View
+                                    style={[
+                                        styles.progressStep,
+                                        complete && styles.progressStepComplete,
+                                        current && styles.progressStepCurrent,
+                                    ]}
+                                >
+                                    {complete ? (
+                                        <Icon name="check" size={13} color={colors.primary} />
+                                    ) : (
+                                        <Text
+                                            style={[
+                                                styles.progressStepText,
+                                                current && styles.progressStepTextCurrent,
+                                            ]}
+                                        >
+                                            {step}
+                                        </Text>
+                                    )}
+                                </View>
+                                <Text
+                                    style={[
+                                        styles.progressLabel,
+                                        current && styles.progressLabelCurrent,
+                                    ]}
+                                >
+                                    {label}
+                                </Text>
+                                {index < 2 ? <View style={styles.progressConnector} /> : null}
+                            </View>
+                        );
+                    })}
                 </View>
             </View>
 
@@ -225,29 +289,55 @@ export default function Quote({ navigation }: Properties) {
                 <View style={styles.content}>
                     {createdQuote ? (
                         <View style={styles.successCard} testID="quote-success">
-                            <Icon name="check-circle" size={54} color={colors.success} />
-                            <Text style={styles.successTitle}>Orçamento enviado ao Protheus</Text>
-                            <Text style={styles.successNumber}>Nº {createdQuote.numero}</Text>
-                            <Text style={styles.successTotal}>
-                                Total: {currency.format(createdQuote.total)}
+                            <View style={styles.successIconWrap}>
+                                <Icon name="check" size={35} color={colors.surface} />
+                            </View>
+                            <Text style={styles.successTitle}>Orçamento criado!</Text>
+                            <Text style={styles.successSubtitle}>
+                                Seu orçamento foi enviado ao Protheus com sucesso.
                             </Text>
+                            <View style={styles.successDetails}>
+                                <Text style={styles.successCaption}>Nº do orçamento</Text>
+                                <Text style={styles.successNumber}>{createdQuote.numero}</Text>
+                            </View>
+                            <View style={styles.successTotalRow}>
+                                <Text style={styles.successTotalLabel}>Total estimado</Text>
+                                <Text style={styles.successTotal}>
+                                    {currency.format(createdQuote.total)}
+                                </Text>
+                            </View>
                             <Pressable
                                 accessibilityRole="button"
                                 onPress={startNewQuote}
                                 style={styles.primaryButton}
                             >
-                                <Text style={styles.primaryButtonText}>CRIAR OUTRO ORÇAMENTO</Text>
+                                <Text style={styles.primaryButtonText}>CRIAR NOVO ORÇAMENTO</Text>
                             </Pressable>
                         </View>
                     ) : (
                         <>
                             <View style={[styles.columns, isWide && styles.wideColumns]}>
                                 <View style={styles.panel}>
-                                    <Text style={styles.sectionTitle}>1. Cliente (opcional)</Text>
+                                    <View style={styles.stepHeading}>
+                                        <View style={styles.stepIconBadge}>
+                                            <Icon name="person-outline" size={20} color={colors.primary} />
+                                        </View>
+                                        <View style={styles.stepHeadingText}>
+                                            <Text style={styles.stepEyebrow}>ETAPA 01</Text>
+                                            <Text style={styles.sectionTitle}>Cliente</Text>
+                                        </View>
+                                        <View style={styles.optionalBadge}>
+                                            <Text style={styles.optionalBadgeText}>OPCIONAL</Text>
+                                        </View>
+                                    </View>
                                     {customer ? (
                                         <>
                                             <View style={styles.selectedCustomer} testID="quote-selected-customer">
-                                                <Icon name="person" size={24} color={colors.primary} />
+                                                <View style={styles.customerAvatar}>
+                                                    <Text style={styles.customerAvatarText}>
+                                                        {customerInitials(customer.nome)}
+                                                    </Text>
+                                                </View>
                                                 <View style={styles.selectedCustomerText}>
                                                     <Text style={styles.customerName}>{customer.nome}</Text>
                                                     <Text style={styles.secondaryText}>
@@ -306,7 +396,18 @@ export default function Quote({ navigation }: Properties) {
                                 </View>
 
                                 <View style={styles.panel}>
-                                    <Text style={styles.sectionTitle}>2. Produtos</Text>
+                                    <View style={styles.stepHeading}>
+                                        <View style={styles.stepIconBadge}>
+                                            <Icon name="inventory-2" size={19} color={colors.primary} />
+                                        </View>
+                                        <View style={styles.stepHeadingText}>
+                                            <Text style={styles.stepEyebrow}>ETAPA 02</Text>
+                                            <Text style={styles.sectionTitle}>Produtos</Text>
+                                        </View>
+                                        <View style={styles.countBadge}>
+                                            <Text style={styles.countBadgeText}>{lines.length}</Text>
+                                        </View>
+                                    </View>
                                     <Text style={styles.helperText}>
                                         Consulte preços, referências e disponibilidade. O orçamento usa a tabela 1; o Protheus confirma os valores ao gravar.
                                     </Text>
@@ -321,15 +422,26 @@ export default function Quote({ navigation }: Properties) {
                                         testID="quote-open-product-modal"
                                     >
                                         <Icon name="search" size={20} color={colors.primary} />
-                                        <Text style={styles.openSearchModalText}>PESQUISAR NO CATÁLOGO</Text>
+                                        <Text style={styles.openSearchModalText}>Explorar catálogo</Text>
+                                        <Icon name="arrow-forward" size={17} color={colors.primary} />
                                     </Pressable>
                                 </View>
                             </View>
 
                             <View style={styles.panel}>
-                                <View style={styles.summaryHeader}>
-                                    <Text style={styles.sectionTitle}>3. Revisão do orçamento</Text>
-                                    <Text style={styles.secondaryText}>{lines.length} produto(s)</Text>
+                                <View style={styles.stepHeading}>
+                                    <View style={styles.stepIconBadge}>
+                                        <Icon name="receipt-long" size={19} color={colors.primary} />
+                                    </View>
+                                    <View style={styles.stepHeadingText}>
+                                        <Text style={styles.stepEyebrow}>ETAPA 03</Text>
+                                        <Text style={styles.sectionTitle}>Resumo do orçamento</Text>
+                                    </View>
+                                    <View style={styles.itemCountBadge}>
+                                        <Text style={styles.itemCountBadgeText}>
+                                            {lines.length} {lines.length === 1 ? 'item' : 'itens'}
+                                        </Text>
+                                    </View>
                                 </View>
                                 <Text style={styles.helperText}>
                                     Cliente: {customer ? `${customer.nome} (${customer.codigo}-${customer.loja})` : 'padrão do Protheus (000001)'}
@@ -340,35 +452,50 @@ export default function Quote({ navigation }: Properties) {
                                     </Text>
                                 ) : (
                                     lines.map((line) => (
-                                        <View key={line.product.codigo} style={styles.quoteLine}>
-                                            <View style={styles.resultText}>
-                                                <Text style={styles.customerName}>{line.product.descricao}</Text>
-                                                <Text style={styles.secondaryText}>
-                                                    {currency.format(line.product.preco)} · {line.product.codigo}
+                                        <View
+                                            key={line.product.codigo}
+                                            style={[styles.quoteLine, isWide && styles.wideQuoteLine]}
+                                        >
+                                            <View
+                                                style={[
+                                                    styles.quoteLineProduct,
+                                                    isWide && styles.wideQuoteLineProduct,
+                                                ]}
+                                            >
+                                                <View style={styles.quoteProductThumb}>
+                                                    <Icon name="inventory-2" size={21} color={colors.primary} />
+                                                </View>
+                                                <View style={styles.resultText}>
+                                                    <Text style={styles.customerName}>{line.product.descricao}</Text>
+                                                    <Text style={styles.secondaryText}>
+                                                        Cód. {line.product.codigo} · {currency.format(line.product.preco)}
+                                                    </Text>
+                                                </View>
+                                            </View>
+                                            <View style={[styles.quoteLineControls, isWide && styles.wideQuoteLineControls]}>
+                                                <View style={styles.quantityControls}>
+                                                    <Pressable
+                                                        accessibilityRole="button"
+                                                        accessibilityLabel={`Diminuir ${line.product.descricao}`}
+                                                        onPress={() => changeQuantity(line.product.codigo, -1)}
+                                                        style={styles.quantityButton}
+                                                    >
+                                                        <Icon name="remove" size={18} color={colors.primary} />
+                                                    </Pressable>
+                                                    <Text style={styles.quantityText}>{line.quantity}</Text>
+                                                    <Pressable
+                                                        accessibilityRole="button"
+                                                        accessibilityLabel={`Aumentar ${line.product.descricao}`}
+                                                        onPress={() => changeQuantity(line.product.codigo, 1)}
+                                                        style={styles.quantityButton}
+                                                    >
+                                                        <Icon name="add" size={18} color={colors.primary} />
+                                                    </Pressable>
+                                                </View>
+                                                <Text style={styles.lineTotal}>
+                                                    {currency.format(line.product.preco * line.quantity)}
                                                 </Text>
                                             </View>
-                                            <View style={styles.quantityControls}>
-                                                <Pressable
-                                                    accessibilityRole="button"
-                                                    accessibilityLabel={`Diminuir ${line.product.descricao}`}
-                                                    onPress={() => changeQuantity(line.product.codigo, -1)}
-                                                    style={styles.quantityButton}
-                                                >
-                                                    <Icon name="remove" size={18} color={colors.primary} />
-                                                </Pressable>
-                                                <Text style={styles.quantityText}>{line.quantity}</Text>
-                                                <Pressable
-                                                    accessibilityRole="button"
-                                                    accessibilityLabel={`Aumentar ${line.product.descricao}`}
-                                                    onPress={() => changeQuantity(line.product.codigo, 1)}
-                                                    style={styles.quantityButton}
-                                                >
-                                                    <Icon name="add" size={18} color={colors.primary} />
-                                                </Pressable>
-                                            </View>
-                                            <Text style={styles.lineTotal}>
-                                                {currency.format(line.product.preco * line.quantity)}
-                                            </Text>
                                         </View>
                                     ))
                                 )}
@@ -383,22 +510,6 @@ export default function Quote({ navigation }: Properties) {
                                 <Text style={styles.helperText}>
                                     Sem descontos manuais. O valor final e a gravação são confirmados pelo Protheus.
                                 </Text>
-                                <Pressable
-                                    accessibilityRole="button"
-                                    disabled={lines.length === 0 || submitting}
-                                    onPress={submit}
-                                    style={[
-                                        styles.primaryButton,
-                                        (lines.length === 0 || submitting) && styles.disabledButton,
-                                    ]}
-                                    testID="quote-submit"
-                                >
-                                    {submitting ? (
-                                        <ActivityIndicator color={colors.surface} />
-                                    ) : (
-                                        <Text style={styles.primaryButtonText}>CRIAR ORÇAMENTO</Text>
-                                    )}
-                                </Pressable>
                             </View>
                         </>
                     )}
@@ -411,6 +522,32 @@ export default function Quote({ navigation }: Properties) {
                     ) : null}
                 </View>
             </ScrollView>
+            {showFooter ? (
+                <View style={styles.stickyFooter}>
+                    <View style={styles.footerSummary}>
+                        <Text style={styles.footerItemCount}>
+                            {lines.length} {lines.length === 1 ? 'produto selecionado' : 'produtos selecionados'}
+                        </Text>
+                        <Text style={styles.footerTotal}>{currency.format(total)}</Text>
+                    </View>
+                    <Pressable
+                        accessibilityRole="button"
+                        disabled={submitting}
+                        onPress={submit}
+                        style={[styles.primaryButton, submitting && styles.disabledButton]}
+                        testID="quote-submit"
+                    >
+                        {submitting ? (
+                            <ActivityIndicator color={colors.surface} />
+                        ) : (
+                            <>
+                                <Icon name="check" size={19} color={colors.surface} />
+                                <Text style={styles.primaryButtonText}>FINALIZAR ORÇAMENTO</Text>
+                            </>
+                        )}
+                    </Pressable>
+                </View>
+            ) : null}
             <Modal
                 visible={customerModalVisible}
                 transparent
@@ -421,11 +558,12 @@ export default function Quote({ navigation }: Properties) {
                 }}
                 statusBarTranslucent
             >
-                <View style={styles.modalOverlay}>
+                <View style={[styles.modalOverlay, !isWide && styles.mobileModalOverlay]}>
                     <View
                         style={[
                             styles.modalCard,
-                            { height: Math.max(300, Math.min(viewportHeight - 32, 820)) },
+                            { height: Math.max(300, Math.min(viewportHeight - (isWide ? 32 : 12), 820)) },
+                            !isWide && styles.mobileModalCard,
                             isWide && styles.wideModalCard,
                         ]}
                         testID="quote-customer-modal"
@@ -452,23 +590,26 @@ export default function Quote({ navigation }: Properties) {
                         </View>
 
                         <View style={styles.modalSearchRow}>
-                            <TextInput
-                                accessibilityLabel="CPF, CNPJ, nome ou código do cliente"
-                                value={document}
-                                onChangeText={(value) => {
-                                    setDocument(value);
-                                    setCustomerPage(undefined);
-                                    setCustomerSearchError('');
-                                }}
-                                placeholder="CPF/CNPJ, nome ou código"
-                                placeholderTextColor={colors.textSecondary}
-                                editable={!searchingCustomer}
-                                onSubmitEditing={() => findCustomer()}
-                                returnKeyType="search"
-                                maxLength={60}
-                                style={styles.input}
-                                testID="quote-customer-search"
-                            />
+                            <View style={styles.searchField}>
+                                <Icon name="search" size={19} color={colors.textSecondary} />
+                                <TextInput
+                                    accessibilityLabel="CPF, CNPJ, nome ou código do cliente"
+                                    value={document}
+                                    onChangeText={(value) => {
+                                        setDocument(value);
+                                        setCustomerPage(undefined);
+                                        setCustomerSearchError('');
+                                    }}
+                                    placeholder="CPF/CNPJ, nome ou código"
+                                    placeholderTextColor={colors.textSecondary}
+                                    editable={!searchingCustomer}
+                                    onSubmitEditing={() => findCustomer()}
+                                    returnKeyType="search"
+                                    maxLength={60}
+                                    style={styles.input}
+                                    testID="quote-customer-search"
+                                />
+                            </View>
                             <Pressable
                                 accessibilityRole="button"
                                 accessibilityLabel="Buscar cliente"
@@ -519,6 +660,11 @@ export default function Quote({ navigation }: Properties) {
                                     style={styles.customerResult}
                                     testID={`quote-customer-${result.codigo}-${result.loja}`}
                                 >
+                                    <View style={styles.customerAvatar}>
+                                        <Text style={styles.customerAvatarText}>
+                                            {customerInitials(result.nome)}
+                                        </Text>
+                                    </View>
                                     <View style={styles.resultText}>
                                         <Text style={styles.customerName}>{result.nome}</Text>
                                         <Text style={styles.secondaryText}>
@@ -526,7 +672,7 @@ export default function Quote({ navigation }: Properties) {
                                         </Text>
                                         <Text style={styles.secondaryText}>{result.cgc}</Text>
                                     </View>
-                                    <Icon name="chevron-right" size={23} color={colors.primary} />
+                                    <Icon name="chevron-right" size={21} color={colors.textSecondary} />
                                 </Pressable>
                             )}
                         />
@@ -579,11 +725,12 @@ export default function Quote({ navigation }: Properties) {
                 }}
                 statusBarTranslucent
             >
-                <View style={styles.modalOverlay}>
+                <View style={[styles.modalOverlay, !isWide && styles.mobileModalOverlay]}>
                     <View
                         style={[
                             styles.modalCard,
-                            { height: Math.max(300, Math.min(viewportHeight - 32, 820)) },
+                            { height: Math.max(300, Math.min(viewportHeight - (isWide ? 32 : 12), 820)) },
+                            !isWide && styles.mobileModalCard,
                             isWide && styles.wideModalCard,
                         ]}
                         testID="quote-product-modal"
@@ -610,22 +757,25 @@ export default function Quote({ navigation }: Properties) {
                         </View>
 
                         <View style={styles.modalSearchRow}>
-                            <TextInput
-                                accessibilityLabel="Código, referência, barras ou descrição do produto"
-                                value={productSearch}
-                                onChangeText={(value) => {
-                                    setProductSearch(value);
-                                    setProductPage(undefined);
-                                    setProductSearchError('');
-                                }}
-                                placeholder="Código, referência, barras ou descrição"
-                                placeholderTextColor={colors.textSecondary}
-                                editable={!searchingProducts}
-                                onSubmitEditing={() => findProducts()}
-                                returnKeyType="search"
-                                style={styles.input}
-                                testID="quote-product-search"
-                            />
+                            <View style={styles.searchField}>
+                                <Icon name="search" size={19} color={colors.textSecondary} />
+                                <TextInput
+                                    accessibilityLabel="Código, referência, barras ou descrição do produto"
+                                    value={productSearch}
+                                    onChangeText={(value) => {
+                                        setProductSearch(value);
+                                        setProductPage(undefined);
+                                        setProductSearchError('');
+                                    }}
+                                    placeholder="Código, referência, barras ou descrição"
+                                    placeholderTextColor={colors.textSecondary}
+                                    editable={!searchingProducts}
+                                    onSubmitEditing={() => findProducts()}
+                                    returnKeyType="search"
+                                    style={styles.input}
+                                    testID="quote-product-search"
+                                />
+                            </View>
                             <Pressable
                                 accessibilityRole="button"
                                 accessibilityLabel="Buscar produtos"
@@ -679,6 +829,9 @@ export default function Quote({ navigation }: Properties) {
                                         testID={`quote-product-${product.codigo}`}
                                     >
                                         <View style={styles.modalProductHeader}>
+                                            <View style={styles.quoteProductThumb}>
+                                                <Icon name="inventory-2" size={22} color={colors.primary} />
+                                            </View>
                                             <View style={styles.resultText}>
                                                 <Text style={styles.modalProductName}>{product.descricao}</Text>
                                                 <Text style={styles.secondaryText}>
@@ -704,14 +857,14 @@ export default function Quote({ navigation }: Properties) {
                                             >
                                                 <Icon
                                                     name={quoteLine ? 'check' : 'add'}
-                                                    size={19}
+                                                    size={20}
                                                     color={colors.surface}
                                                 />
-                                                <Text style={styles.modalAddButtonText}>
-                                                    {quoteLine
-                                                        ? `NO ORÇAMENTO · ${quoteLine.quantity}`
-                                                        : 'ADICIONAR'}
-                                                </Text>
+                                                {quoteLine ? (
+                                                    <Text style={styles.modalAddButtonText}>
+                                                        {quoteLine.quantity}
+                                                    </Text>
+                                                ) : null}
                                             </Pressable>
                                         </View>
                                         <Text style={styles.modalProductDetails}>
@@ -851,10 +1004,38 @@ export default function Quote({ navigation }: Properties) {
                                 ) : null}
                             </View>
                         ) : null}
+                        {lines.length > 0 ? (
+                            <View style={styles.productModalFooter}>
+                                <View style={styles.productModalFooterText}>
+                                    <Text style={styles.productModalFooterCount}>
+                                        {lines.length} {lines.length === 1 ? 'produto' : 'produtos'} no orçamento
+                                    </Text>
+                                    <Text style={styles.productModalFooterTotal}>
+                                        {currency.format(total)}
+                                    </Text>
+                                </View>
+                                <Pressable
+                                    accessibilityRole="button"
+                                    accessibilityLabel="Concluir seleção de produtos"
+                                    onPress={() => {
+                                        setProductModalVisible(false);
+                                        setProductSearchError('');
+                                    }}
+                                    style={styles.productModalDoneButton}
+                                >
+                                    <Text style={styles.productModalDoneText}>Concluir</Text>
+                                    <Icon name="arrow-forward" size={17} color={colors.surface} />
+                                </Pressable>
+                            </View>
+                        ) : null}
                     </View>
                 </View>
             </Modal>
-            <StatusBar barStyle="light-content" />
+            <StatusBar
+                barStyle={
+                    customerModalVisible || productModalVisible ? 'dark-content' : 'light-content'
+                }
+            />
         </View>
     );
 }

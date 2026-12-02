@@ -1,0 +1,42 @@
+import { Dimensions, StyleSheet } from 'react-native';
+import { colors } from '../../theme/colors';
+
+export const HomeStyles = StyleSheet.create({
+    container: {
+        flex: 1,
+        maxHeight: Dimensions.get('window').height,
+        backgroundColor: colors.background,
+    },
+    body: {
+        flex: 12,
+        paddingHorizontal: '5%',
+        alignItems: 'center',
+        justifyContent: 'center',
+    },
+    navigator: {
+        flex: 1.75,
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+        paddingTop: '2%',
+        maxWidth: 550,
+        width: '100%',
+    },
+    bottom: {
+        flex: 7.25,
+        paddingTop: '0.5%',
+        maxWidth: 550,
+        width: '100%',
+    },
+    title: {
+        fontSize: 13,
+        fontFamily: 'Inter_700Bold',
+        color: colors.primary,
+        alignSelf: 'flex-end',
+    },
+    subtitle: {
+        fontSize: 12,
+        fontFamily: 'Inter_500Medium',
+        textAlign: 'center',
+        color: colors.textSecondary,
+    },
+});

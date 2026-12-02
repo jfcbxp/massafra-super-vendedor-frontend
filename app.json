@@ -1,0 +1,75 @@
+{
+  "expo": {
+    "plugins": [
+      "expo-font",
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "usesCleartextTraffic": true,
+            "minSdkVersion": 21
+          },
+          "ios": {
+            "deploymentTarget": "16.4"
+          }
+        }
+      ]
+    ],
+    "name": "Massafra Super Vendedor",
+    "slug": "massafra-super-vendedor-frontend",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./src/assets/icon.png",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "image": "./src/assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#F8F5F0"
+    },
+    "updates": {
+      "fallbackToCacheTimeout": 0,
+      "url": "https://u.expo.dev/ce78c35f-85ee-4684-a6fe-9d5d98719591"
+    },
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./src/assets/adaptive-icon.png",
+        "backgroundColor": "#F8F5F0"
+      },
+      "package": "com.massafra.supervendedor"
+    },
+    "web": {
+      "name": "Massafra Super Vendedor",
+      "shortName": "Massafra",
+      "lang": "pt-BR",
+      "themeColor": "#7B2C30",
+      "backgroundColor": "#F8F5F0",
+      "display": "standalone",
+      "orientation": "portrait",
+      "scope": "/massafra-super-vendedor-frontend/",
+      "startUrl": "/massafra-super-vendedor-frontend/",
+      "favicon": "./src/assets/favicon.png",
+      "splash": {
+        "image": "./src/assets/splash.png",
+        "resizeMode": "contain",
+        "backgroundColor": "#F8F5F0"
+      }
+    },
+    "experiments": {
+      "typedRoutes": true
+    },
+    "extra": {
+      "eas": {
+        "projectId": "ce78c35f-85ee-4684-a6fe-9d5d98719591"
+      }
+    },
+    "runtimeVersion": {
+      "policy": "appVersion"
+    }
+  }
+}

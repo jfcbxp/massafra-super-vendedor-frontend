@@ -1,0 +1,73 @@
+{
+  "cli": {
+    "appVersionSource": "remote"
+  },
+    "build": {
+        "base": {
+            "node": "20.19.4",
+            "yarn": "1.22.19",
+            "env": {
+                "API_KEY": "X"
+            },
+            "android": {
+                "image": "latest",
+                "env": {
+                    "PLATFORM": "android"
+                }
+            },
+            "ios": {
+                "image": "latest",
+                "env": {
+                    "PLATFORM": "ios"
+                }
+            }
+        },
+        "development": {
+            "channel": "development",
+            "extends": "base",
+            "developmentClient": true,
+            "env": {
+                "ENVIRONMENT": "development"
+            },
+            "android": {
+                "distribution": "internal",
+                "withoutCredentials": true,
+                "buildType": "apk"
+            },
+            "ios": {
+                "simulator": true
+            }
+        },
+        "staging": {
+            "channel": "staging",
+            "extends": "base",
+            "env": {
+                "ENVIRONMENT": "staging"
+            },
+            "distribution": "internal",
+            "android": {
+                "buildType": "apk",
+                "image": "latest"
+            }
+        },
+        "production": {
+            "channel": "production",
+            "extends": "base",
+            "env": {
+                "ENVIRONMENT": "production"
+            }
+        },
+        "preview": {
+            "autoIncrement": true,
+            "channel": "preview",
+            "distribution": "internal",
+            "env": {
+                "ENVIRONMENT": "preview"
+            },
+            "android": {
+                "buildType": "apk",
+                "image": "latest"
+            }
+        }
+    }
+}

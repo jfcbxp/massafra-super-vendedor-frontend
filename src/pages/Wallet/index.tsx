@@ -19,7 +19,7 @@ interface Properties extends StackScreenProps<StackParams, 'Wallet'> {}
 export default function Wallet({ navigation }: Properties) {
     const context = useContext(Context);
     const [items, setItems] = useState<ItemType<WalletStatusEnum>[]>();
-    const [value, setValue] = useState(WalletStatusEnum.ANIVERSARIANTES_DIA);
+    const [value, setValue] = useState(WalletStatusEnum.TODOS);
     const [open, setOpen] = useState(false);
     const [wallets, setWallets] = useState<WalletModel[]>();
     const [walletsReponse, setWalletsResponse] = useState<WalletModel[]>();

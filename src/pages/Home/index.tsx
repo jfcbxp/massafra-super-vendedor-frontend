@@ -60,6 +60,13 @@ export default function Home({ navigation }: Properties) {
                             navigation.navigate('Quote');
                         }}
                     />
+                    <NavigationButton
+                        title="Carteira"
+                        icon="account-balance-wallet"
+                        onPress={() => {
+                            navigation.navigate('Wallet');
+                        }}
+                    />
                 </View>
                 <View style={styles.bottom}>
                     <Container title="Apuração" onReload={reload} disabled={meta ? true : false}>

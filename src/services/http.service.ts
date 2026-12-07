@@ -1,7 +1,7 @@
 import axios from 'axios';
 
 export function http(token?: string) {
-    const defaultBaseURL = 'http://192.168.0.239:9191/super-vendedor';
+    const defaultBaseURL = 'http://192.168.2.247:9191/super-vendedor';
     const _baseURL = process.env.EXPO_PUBLIC_API_URL || defaultBaseURL;
     const headers: Record<string, string> = {
         'Content-Type': 'application/json',

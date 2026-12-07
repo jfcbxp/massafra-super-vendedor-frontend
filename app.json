@@ -16,7 +16,7 @@
       ]
     ],
     "name": "Massafra Super Vendedor",
-    "slug": "massafra-super-vendedor-frontend",
+    "slug": "super-vendedor",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./src/assets/icon.png",

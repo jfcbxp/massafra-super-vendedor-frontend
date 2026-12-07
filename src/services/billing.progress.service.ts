@@ -13,8 +13,12 @@ export const useBillingProgressService = () => {
         let auth = await context.validateToken().then((token) => {
             return token;
         });
+        if (!context.company) {
+            throw new Error('Selecione uma loja para consultar o faturamento.');
+        }
         const response: AxiosResponse<BillingProgress[]> = await http(auth?.token).get<BillingProgress[]>(
             `${resourceURL}/${code}`,
+            { params: { empresa: context.company } },
         );
         return response.data;
     };

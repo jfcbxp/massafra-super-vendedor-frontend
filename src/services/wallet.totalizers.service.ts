@@ -13,8 +13,12 @@ export const useWalletWalletTotalizerService = () => {
         let auth = await context.validateToken().then((token) => {
             return token;
         });
+        if (!context.company) {
+            throw new Error('Selecione uma loja para consultar a carteira.');
+        }
         const response: AxiosResponse<WalletTotalizer> = await http(auth?.token).get<WalletTotalizer>(
             `${resourceURL}/000001/${code}`,
+            { params: { empresa: context.company } },
         );
         return response.data;
     };
@@ -23,8 +27,12 @@ export const useWalletWalletTotalizerService = () => {
         let auth = await context.validateToken().then((token) => {
             return token;
         });
+        if (!context.company) {
+            throw new Error('Selecione uma loja para consultar a carteira.');
+        }
         const response: AxiosResponse<WalletTotalizer> = await http(auth?.token).get<WalletTotalizer>(
             `${resourceURL}/000002/${code}`,
+            { params: { empresa: context.company } },
         );
         return response.data;
     };

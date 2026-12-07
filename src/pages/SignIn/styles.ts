@@ -26,4 +26,10 @@ export const SignInStyles = StyleSheet.create({
         textAlign: 'center',
         marginBottom: 40,
     },
+    label: {
+        fontSize: 13,
+        fontFamily: 'Inter_700Bold',
+        color: colors.primary,
+        marginBottom: 6,
+    },
 });

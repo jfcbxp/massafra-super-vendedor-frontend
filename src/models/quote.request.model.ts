@@ -4,6 +4,7 @@ export interface QuoteItemRequest {
 }
 
 export interface QuoteRequest {
+    empresa?: string;
     codigoCliente?: string;
     lojaCliente?: string;
     itens: QuoteItemRequest[];

@@ -14,6 +14,18 @@ jest.mock('../../context', () => {
 });
 jest.mock('../../components/inputs/code', () => ({ CodeInput: () => null }));
 jest.mock('../../components/inputs/password', () => ({ PasswordInput: () => null }));
+jest.mock('../../components/buttons/picker', () => ({
+  Picker: ({ items }: any) =>
+    require('react').createElement(
+      require('react-native').View,
+      null,
+      ...items.map((item: any) => require('react').createElement(
+        require('react-native').Text,
+        { key: item.value },
+        item.label,
+      )),
+    ),
+}));
 jest.mock('../../components/buttons/button', () => ({
   Button: ({ title }: any) => require('react').createElement(require('react-native').Text, null, title),
 }));
@@ -38,6 +50,12 @@ describe('SignIn Page', () => {
     it('should display login button', async () => {
       const { getByText } = await render(<SignIn navigation={mockNavigation} route={mockRoute} />);
       expect(getByText('ENTRAR')).toBeTruthy();
+    });
+
+    it('should offer the Massafra and Design stores', async () => {
+      const { getByText } = await render(<SignIn navigation={mockNavigation} route={mockRoute} />);
+      expect(getByText('01 - Massafra')).toBeTruthy();
+      expect(getByText('08 - Design')).toBeTruthy();
     });
   });
 });

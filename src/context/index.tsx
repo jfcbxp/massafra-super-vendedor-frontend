@@ -23,7 +23,7 @@ type ContextProps = {
     handleChangeCompany(_company: string): void;
     handleChangeDate(_title: string): void;
     handleChangeCostumer(_title: Costumer): void;
-    signIn(_code: string, _password: string): Promise<void>;
+    signIn(_code: string, _password: string, _company: string): Promise<void>;
     signOut(): Promise<void>;
     validateToken(): Promise<Token | undefined>;
     startLoading(): void;
@@ -107,13 +107,24 @@ const Provider = ({ children }: ProviderProps) => {
         }
     }, [dialog]);
 
-    const signIn = async (code: string, password: string) => {
+    const signIn = async (code: string, password: string, selectedCompany: string) => {
+        if (selectedCompany !== '01' && selectedCompany !== '08') {
+            setLoading(false);
+            setDialog({
+                title: 'Loja obrigatória',
+                content: 'Selecione uma loja para continuar.',
+                visible: true,
+            });
+            return;
+        }
         setLoading(true);
         await signInService
             .signIn(code, password)
             .then(async (_token) => {
                 setToken(_token);
                 await _storeToken(_token);
+                await AsyncStorage.setItem('@company', selectedCompany);
+                setCompany(selectedCompany);
                 setUser(_decodeToken(_token));
             })
             .catch((error) => {
@@ -129,6 +140,7 @@ const Provider = ({ children }: ProviderProps) => {
         setUser(undefined);
         setToken(undefined);
         setDate(undefined);
+        setCompany(undefined);
         await AsyncStorage.clear();
         setLoading(false);
     };
@@ -176,6 +188,8 @@ const Provider = ({ children }: ProviderProps) => {
         await _getToken().then(async (_token) => {
             token = _token;
             if (token) {
+                const storedCompany = await AsyncStorage.getItem('@company');
+                setCompany(storedCompany === '08' ? '08' : '01');
                 let user = _decodeToken(token);
                 let expiration = user.exp;
                 isTokenValid = expiration * 1000 > Date.now();

@@ -77,10 +77,13 @@ export const useQuoteService = () => {
     };
 
     const create = async (request: QuoteRequest): Promise<QuoteResponse> => {
+        if (!context.company) {
+            throw new Error('Selecione uma loja antes de criar o orçamento.');
+        }
         const client = await authorizedHttp();
         const response: AxiosResponse<QuoteResponse> = await client.post<QuoteResponse>(
             quoteResource,
-            request,
+            { ...request, empresa: context.company },
         );
         return response.data;
     };

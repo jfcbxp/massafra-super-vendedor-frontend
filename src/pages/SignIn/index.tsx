@@ -7,12 +7,20 @@ import { PasswordInput } from '../../components/inputs/password';
 import { useContext, useEffect, useState } from 'react';
 import { Button } from '../../components/buttons/button';
 import { Context } from '../../context';
+import { Picker } from '../../components/buttons/picker';
 
 interface Properties extends StackScreenProps<StackParams, 'SignIn'> {}
+
+const companies = [
+    { label: '01 - Massafra', value: '01' },
+    { label: '08 - Design', value: '08' },
+];
 
 export default function SignIn({ navigation }: Properties) {
     const [code, setCode] = useState('');
     const [password, setPassword] = useState('');
+    const [company, setCompany] = useState<string | null>(null);
+    const [companyPickerOpen, setCompanyPickerOpen] = useState(false);
     const context = useContext(Context);
 
     useEffect(() => {
@@ -20,7 +28,9 @@ export default function SignIn({ navigation }: Properties) {
     }, []);
 
     const signIn = async () => {
-        await context.signIn(code, password);
+        if (company) {
+            await context.signIn(code, password, company);
+        }
     };
 
     return (
@@ -33,7 +43,21 @@ export default function SignIn({ navigation }: Properties) {
             <View style={{ marginBottom: 40 }}>
                 <CodeInput value={code} onChangeText={setCode} />
                 <PasswordInput value={password} onChangeText={setPassword} />
-                <Button title="ENTRAR" disabled={code.length == 6 && password ? false : true} onPress={signIn} />
+                <Text style={styles.label}>Loja</Text>
+                <Picker
+                    items={companies}
+                    value={company}
+                    setValue={setCompany}
+                    open={companyPickerOpen}
+                    setOpen={setCompanyPickerOpen}
+                    placeholder="Selecione a loja"
+                    testID="company-picker"
+                />
+                <Button
+                    title="ENTRAR"
+                    disabled={code.length !== 6 || !password || !company}
+                    onPress={signIn}
+                />
             </View>
             <Text style={styles.text}>Solicite seu acesso ao setor de T.I</Text>
             <StatusBar barStyle="light-content" />

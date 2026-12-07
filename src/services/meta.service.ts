@@ -13,7 +13,12 @@ export const useMetaService = () => {
         let auth = await context.validateToken().then((token) => {
             return token;
         });
-        const response: AxiosResponse<Meta> = await http(auth?.token).get<Meta>(`${resourceURL}/${code}`);
+        if (!context.company) {
+            throw new Error('Selecione uma loja para consultar a meta.');
+        }
+        const response: AxiosResponse<Meta> = await http(auth?.token).get<Meta>(`${resourceURL}/${code}`, {
+            params: { empresa: context.company },
+        });
         return response.data;
     };
 

@@ -27,7 +27,6 @@ export default function Home({ navigation }: Properties) {
         if (context.user) {
             await metaService.get(context.user.sub).then((_meta) => {
                 if (_meta) {
-                    context.handleChangeCompany(_meta.empresa);
                     setMeta(_meta);
                 }
             });

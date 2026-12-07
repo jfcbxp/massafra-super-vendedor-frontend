@@ -13,7 +13,7 @@ vi.mock('react', async (importOriginal) => {
     const actual = await importOriginal() as any;
     return {
         ...actual,
-        useContext: vi.fn(() => ({ validateToken: mockValidateToken })),
+        useContext: vi.fn(() => ({ validateToken: mockValidateToken, company: '08' })),
     };
 });
 
@@ -92,6 +92,7 @@ describe('Quote Service', () => {
             }),
         ).resolves.toEqual(quoteResponse);
         expect(mockPost).toHaveBeenCalledWith('/orcamento', {
+            empresa: '08',
             codigoCliente: 'C001',
             lojaCliente: '01',
             itens: [{ codigoProduto: 'P001', quantidade: 2 }],
@@ -109,6 +110,7 @@ describe('Quote Service', () => {
             }),
         ).resolves.toEqual(quoteResponse);
         expect(mockPost).toHaveBeenCalledWith('/orcamento', {
+            empresa: '08',
             itens: [{ codigoProduto: 'P001', quantidade: 1 }],
         });
     });

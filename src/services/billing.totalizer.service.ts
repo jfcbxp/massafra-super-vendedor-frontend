@@ -18,8 +18,12 @@ export const useBillingDailyTotalizer = () => {
         let MM = _date[1];
         let dd = _date[0];
         date = `${yyyy}-${MM}-${dd}`;
+        if (!context.company) {
+            throw new Error('Selecione uma loja para consultar o faturamento.');
+        }
         const response: AxiosResponse<DailyTotalizer> = await http(auth?.token).get<DailyTotalizer>(
             `${resourceURL}/${code}/${date}`,
+            { params: { empresa: context.company } },
         );
         return response.data;
     };

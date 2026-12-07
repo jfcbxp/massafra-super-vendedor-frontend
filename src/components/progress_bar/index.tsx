@@ -58,7 +58,8 @@ export function ProgressBar(properties: Properties) {
                         </Text>
                     ) : (
                         <Text style={styles.subTitle}>
-                            {properties.step} / {properties.steps}
+                            {properties.step.toLocaleString('pt-BR')} /{' '}
+                            {properties.steps.toLocaleString('pt-BR')}
                         </Text>
                     )}
                 </View>

@@ -73,6 +73,16 @@ const getSaleLotSize = (product: Product): number | undefined =>
         ? product.fatorVenda
         : undefined;
 
+const getProductUnit = (product: Product): string =>
+    product.unidade.trim() || 'Unidade não informada';
+
+const getSaleLotDescription = (product: Product): string => {
+    const lotSize = getSaleLotSize(product);
+    return lotSize !== undefined && lotSize !== 1
+        ? ` · Lote de venda: ${quantity.format(lotSize)} ${getProductUnit(product)}`
+        : '';
+};
+
 export default function Quote({ navigation }: Properties) {
     const quoteService = useQuoteService();
     const { width, height } = useWindowDimensions();
@@ -531,7 +541,10 @@ export default function Quote({ navigation }: Properties) {
                                                 <View style={styles.resultText}>
                                                     <Text style={styles.customerName}>{line.product.descricao}</Text>
                                                     <Text style={styles.secondaryText}>
-                                                        Cód. {line.product.codigo} · {currency.format(line.product.preco)}
+                                                        Cód. {line.product.codigo} · Unidade {getProductUnit(line.product)}
+                                                        {' · '}
+                                                        {currency.format(line.product.preco)}
+                                                        {getSaleLotDescription(line.product)}
                                                     </Text>
                                                 </View>
                                             </View>
@@ -546,7 +559,7 @@ export default function Quote({ navigation }: Properties) {
                                                         <Icon name="remove" size={18} color={colors.primary} />
                                                     </Pressable>
                                                     <TextInput
-                                                        accessibilityLabel={`Quantidade de ${line.product.descricao}`}
+                                                        accessibilityLabel={`Quantidade de ${line.product.descricao} em ${getProductUnit(line.product)}`}
                                                         keyboardType="decimal-pad"
                                                         onBlur={() => commitQuantity(line.product.codigo)}
                                                         onChangeText={(value) =>
@@ -917,10 +930,8 @@ export default function Quote({ navigation }: Properties) {
                                             <View style={styles.resultText}>
                                                 <Text style={styles.modalProductName}>{product.descricao}</Text>
                                                 <Text style={styles.secondaryText}>
-                                                    Código {product.codigo} · {product.unidade}
-                                                    {product.fatorVenda && product.fatorVenda !== 1
-                                                        ? ` · Lote de venda ${quantity.format(product.fatorVenda)}`
-                                                        : ''}
+                                                    Código {product.codigo} · Unidade {getProductUnit(product)}
+                                                    {getSaleLotDescription(product)}
                                                 </Text>
                                             </View>
                                             <Pressable

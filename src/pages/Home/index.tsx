@@ -10,6 +10,7 @@ import { useContext, useEffect, useState } from 'react';
 import { Context } from '../../context';
 import { useMetaService } from '../../services/meta.service';
 import { Meta } from '../../models/meta.model';
+import { getHomeMetricTargets } from '../../utils/home-metric-targets';
 
 interface Properties extends StackScreenProps<StackParams, 'Home'> {}
 
@@ -38,6 +39,8 @@ export default function Home({ navigation }: Properties) {
             .finally(() => context.stopLoading())
             .catch(() => context.showDialog('noData'));
     };
+
+    const metricTargets = meta ? getHomeMetricTargets(meta.empresa) : undefined;
 
     return (
         <View style={styles.container}>
@@ -111,7 +114,18 @@ export default function Home({ navigation }: Properties) {
                                         <View style={styles.divider} />
                                     </>
                                 )}
-                                <Text style={styles.metric}>Peças vendidas: {meta.quantidadeItens}</Text>
+                                {metricTargets ? (
+                                    <ProgressBar
+                                        title="Peças vendidas"
+                                        step={meta.quantidadeItens}
+                                        steps={metricTargets.quantityItems}
+                                        type="number"
+                                    />
+                                ) : (
+                                    <Text style={styles.metric}>
+                                        Peças vendidas: {meta.quantidadeItens.toLocaleString('pt-BR')}
+                                    </Text>
+                                )}
                                 <View style={styles.divider} />
                                 {meta.dias > 0 && (
                                     <ProgressBar
@@ -122,15 +136,35 @@ export default function Home({ navigation }: Properties) {
                                     />
                                 )}
                                 <View style={styles.divider} />
-                                <Text style={styles.metric}>Vendas: {meta.quantidadeVendas}</Text>
+                                {metricTargets ? (
+                                    <ProgressBar
+                                        title="Vendas"
+                                        step={meta.quantidadeVendas}
+                                        steps={metricTargets.quantitySales}
+                                        type="number"
+                                    />
+                                ) : (
+                                    <Text style={styles.metric}>
+                                        Vendas: {meta.quantidadeVendas.toLocaleString('pt-BR')}
+                                    </Text>
+                                )}
                                 <View style={styles.divider} />
-                                <Text style={styles.metric}>
-                                    Ticket médio:{' '}
-                                    {meta.ticketMedio.toLocaleString('pt-BR', {
-                                        style: 'currency',
-                                        currency: 'BRL',
-                                    })}
-                                </Text>
+                                {metricTargets ? (
+                                    <ProgressBar
+                                        title="Ticket médio"
+                                        step={meta.ticketMedio}
+                                        steps={metricTargets.averageTicket}
+                                        type="money"
+                                    />
+                                ) : (
+                                    <Text style={styles.metric}>
+                                        Ticket médio:{' '}
+                                        {meta.ticketMedio.toLocaleString('pt-BR', {
+                                            style: 'currency',
+                                            currency: 'BRL',
+                                        })}
+                                    </Text>
+                                )}
                                 <Text style={styles.subtitle}>
                                     A apuração considera as vendas e devoluções deste vendedor no período.
                                 </Text>

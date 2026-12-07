@@ -16,7 +16,7 @@ vi.mock('axios', () => ({
               Authorization: config?.headers?.Authorization,
             },
           },
-          timeout: config?.timeout || 20000,
+          timeout: config?.timeout || 120000,
         },
         get: vi.fn(),
         post: vi.fn(),
@@ -55,9 +55,9 @@ describe('HTTP Service', () => {
     expect(client.defaults.headers.common['ngrok-skip-browser-warning']).toBe('24002023');
   });
 
-  it('should set timeout to 20000ms', () => {
+  it('should set timeout to 120000ms', () => {
     const client = http();
-    expect(client.defaults.timeout).toBe(20000);
+    expect(client.defaults.timeout).toBe(120000);
   });
 
   describe('with token', () => {

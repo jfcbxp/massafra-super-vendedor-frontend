@@ -18,6 +18,6 @@ export function http(token?: string) {
     return axios.create({
         baseURL: _baseURL,
         headers,
-        timeout: 20000,
+        timeout: 120000,
     });
 }

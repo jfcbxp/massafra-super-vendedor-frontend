@@ -7,6 +7,13 @@ import { ItemsStyles as styles } from '../../items/styles';
 import { colors } from '../../../../theme/colors';
 
 export function WalletItem({ data }: { data: Wallet }) {
+    const statusColor =
+        data.situacao === 'Ativo'
+            ? colors.success
+            : data.situacao === 'Próximo de inatividade'
+              ? colors.brandOrange
+              : colors.danger;
+
     return (
         <TouchableOpacity style={styles.container} onPress={() => {}}>
             <View style={styles.top}>
@@ -16,7 +23,7 @@ export function WalletItem({ data }: { data: Wallet }) {
                         style={[
                             styles.box,
                             {
-                                backgroundColor: data.situacao == 'Ativo' ? colors.success : colors.danger,
+                                backgroundColor: statusColor,
                             },
                         ]}
                     >

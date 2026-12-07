@@ -26,4 +26,5 @@ export interface Meta {
     atendimentoPercentual: number;
     progressoPeriodo: number;
     saldoBase: number;
+    diasTrabalhados: number;
 }

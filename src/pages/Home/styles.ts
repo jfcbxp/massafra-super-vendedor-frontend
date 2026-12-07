@@ -42,4 +42,9 @@ export const HomeStyles = StyleSheet.create({
         textAlign: 'center',
         color: colors.textSecondary,
     },
+    metric: {
+        fontSize: 13,
+        fontFamily: 'Inter_500Medium',
+        color: colors.textSecondary,
+    },
 });

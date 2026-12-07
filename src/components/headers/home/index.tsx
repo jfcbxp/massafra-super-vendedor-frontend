@@ -30,7 +30,7 @@ export function HomeHeader(properties: Properties) {
                 <Text style={styles.title} data-testid="app-title">{context.user?.fullName.trim()}</Text>
                 <Text style={styles.subTitle} data-testid="app-subtitle">
                     {context.user?.role[0] == 'ROLE_USER' ? 'Vendedor' : undefined}
-                    {" " + properties.type}
+                    {properties.type ? ` ${properties.type}` : undefined}
                 </Text>
             </View>
             <View style={styles.logout}>

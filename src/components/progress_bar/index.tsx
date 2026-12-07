@@ -21,7 +21,9 @@ export function ProgressBar(properties: Properties) {
             type: 'number',
         };
     }
-    const progress = `${(properties.step * 100) / properties.steps}%` as `${number}%`;
+    const progressValue =
+        properties.steps > 0 ? Math.min(100, Math.max(0, (properties.step * 100) / properties.steps)) : 0;
+    const progress = `${progressValue}%` as `${number}%`;
 
     const checkZeros = (currency: string) => {
         if (!currency.includes(',')) {

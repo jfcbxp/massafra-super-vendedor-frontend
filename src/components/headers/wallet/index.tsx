@@ -8,13 +8,9 @@ import { colors } from '../../../theme/colors';
 
 interface Properties {
     total: number;
-    total_: number;
     actives: number;
-    actives_: number;
     preInactives: number;
-    preInactives_: number;
     inactives: number;
-    inactives_: number;
 }
 
 export function WalletHeader(properties: Properties) {
@@ -35,39 +31,23 @@ export function WalletHeader(properties: Properties) {
             </View>
             <View style={styles.field}>
                 <View style={{ justifyContent: 'space-around' }}>
-                    <Text style={styles.text}>Total</Text>
+                    <Text style={styles.text}>Clientes na carteira</Text>
                     <Text style={[styles.text, { fontSize: 20 }]}>{properties.total}</Text>
-                    <View style={{ flexDirection: 'row' }}>
-                        <Text style={[styles.text, { color: colors.brandYellow }]}>{properties.total_}</Text>
-                        <Text style={styles.text}> carteira inativos</Text>
-                    </View>
                 </View>
                 <View style={{ justifyContent: 'space-around' }}>
                     <Text style={styles.text}>Ativos</Text>
                     <Text style={[styles.text, { fontSize: 20 }]}>{properties.actives}</Text>
-                    <View style={{ flexDirection: 'row' }}>
-                        <Text style={[styles.text, { color: colors.brandYellow }]}>{properties.actives_}</Text>
-                        <Text style={styles.text}> carteira inativos</Text>
-                    </View>
                 </View>
             </View>
             <Divider />
             <View style={styles.field}>
                 <View style={{ justifyContent: 'space-around' }}>
-                    <Text style={styles.text}>Pre Inativos</Text>
+                    <Text style={styles.text}>Próximos de inatividade</Text>
                     <Text style={[styles.text, { fontSize: 20 }]}>{properties.preInactives}</Text>
-                    <View style={{ flexDirection: 'row' }}>
-                        <Text style={[styles.text, { color: colors.brandYellow }]}>{properties.preInactives_}</Text>
-                        <Text style={styles.text}> carteira inativos</Text>
-                    </View>
                 </View>
                 <View style={{ justifyContent: 'space-around' }}>
                     <Text style={styles.text}>Inativos</Text>
                     <Text style={[styles.text, { fontSize: 20 }]}>{properties.inactives}</Text>
-                    <View style={{ flexDirection: 'row', justifyContent: 'center' }}>
-                        <Text style={[styles.text, { color: colors.brandYellow }]}>{properties.inactives_}</Text>
-                        <Text style={styles.text}> carteira inativos</Text>
-                    </View>
                 </View>
             </View>
         </View>

@@ -23,8 +23,7 @@ export default function Wallet({ navigation }: Properties) {
     const [open, setOpen] = useState(false);
     const [wallets, setWallets] = useState<WalletModel[]>();
     const [walletsReponse, setWalletsResponse] = useState<WalletModel[]>();
-    const [activesTotalizer, setActivesTotalizer] = useState<WalletTotalizer>();
-    const [inactivesTotalizer, setInactivesTotalizer] = useState<WalletTotalizer>();
+    const [totalizer, setTotalizer] = useState<WalletTotalizer>();
     const walletService = useWalletService();
     const walletTotalizerService = useWalletWalletTotalizerService();
 
@@ -40,15 +39,13 @@ export default function Wallet({ navigation }: Properties) {
         await Promise.all([
             walletService.get(context.user?.sub!),
             walletTotalizerService.getActives(context.user?.sub!),
-            walletTotalizerService.getInactives(context.user?.sub!),
-        ]).then(async ([walletResponse, activesResponse, inactiveResponse]) => {
+        ]).then(async ([walletResponse, totalizerResponse]) => {
             if (!walletResponse.length) {
                 context.showDialog('noData');
             } else {
                 setWallets(walletResponse);
                 setWalletsResponse(walletResponse);
-                setActivesTotalizer(activesResponse);
-                setInactivesTotalizer(inactiveResponse);
+                setTotalizer(totalizerResponse);
                 handlePicker();
             }
         });
@@ -96,14 +93,10 @@ export default function Wallet({ navigation }: Properties) {
         <View style={styles.container}>
             <View style={styles.top}>
                 <WalletHeader
-                    total={activesTotalizer?.total!}
-                    total_={inactivesTotalizer?.total!}
-                    actives={activesTotalizer?.ativos!}
-                    actives_={inactivesTotalizer?.ativos!}
-                    preInactives={activesTotalizer?.preInativos!}
-                    preInactives_={inactivesTotalizer?.preInativos!}
-                    inactives={activesTotalizer?.inativos!}
-                    inactives_={inactivesTotalizer?.inativos!}
+                    total={totalizer?.total ?? 0}
+                    actives={totalizer?.ativos ?? 0}
+                    preInactives={totalizer?.preInativos ?? 0}
+                    inactives={totalizer?.inativos ?? 0}
                 />
             </View>
             <View style={styles.bottom}>

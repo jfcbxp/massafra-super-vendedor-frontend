@@ -65,10 +65,11 @@ export default function Home({ navigation }: Properties) {
                     <Container title="Apuração" onReload={reload} disabled={meta ? true : false}>
                         {meta ? (
                             <>
-                                <Text style={styles.title}>
-                                    Última atualização: {meta ? meta.dataAtualizacao : '--/--/----'} as{' '}
-                                    {meta ? meta.horaAtualizacao : ' --:--'}
-                                </Text>
+                                {meta.dataAtualizacao && meta.horaAtualizacao ? (
+                                    <Text style={styles.title}>
+                                        Última atualização: {meta.dataAtualizacao} às {meta.horaAtualizacao}
+                                    </Text>
+                                ) : undefined}
                                 <ProgressBar
                                     title="Período atual"
                                     step={meta.progressoPeriodo}
@@ -77,55 +78,61 @@ export default function Home({ navigation }: Properties) {
                                     type="date"
                                 />
                                 <Divider />
-                                <ProgressBar
-                                    title="Total vendido"
-                                    step={meta.totalVendido}
-                                    steps={meta.metaValor}
-                                    type="money"
-                                />
+                                {meta.metaValor > 0 ? (
+                                    <ProgressBar
+                                        title="Base de vendas"
+                                        step={meta.totalVendido}
+                                        steps={meta.metaValor}
+                                        type="money"
+                                    />
+                                ) : (
+                                    <Text style={styles.metric}>
+                                        Base de vendas:{' '}
+                                        {meta.totalVendido.toLocaleString('pt-BR', {
+                                            style: 'currency',
+                                            currency: 'BRL',
+                                        })}
+                                    </Text>
+                                )}
                                 <Divider />
-                                <ProgressBar
-                                    title="Peças vendidas"
-                                    step={meta.quantidadeItens}
-                                    steps={meta.metaQuantidadePecas}
-                                    type="number"
-                                />
+                                {meta.saldoBase > 0 && (
+                                    <>
+                                        <ProgressBar
+                                            title="Meta mínima"
+                                            step={meta.totalVendido}
+                                            steps={meta.saldoBase}
+                                            type="money"
+                                        />
+                                        <Divider />
+                                    </>
+                                )}
+                                <Text style={styles.metric}>Peças vendidas: {meta.quantidadeItens}</Text>
                                 <Divider />
-                                <ProgressBar
-                                    title={`Saldo de base`}
-                                    step={meta.saldoBase}
-                                    steps={meta.saldoBase}
-                                    type="number"
-                                />
+                                {meta.dias > 0 && (
+                                    <ProgressBar
+                                        title="Dias com venda"
+                                        step={meta.diasTrabalhados}
+                                        steps={meta.dias}
+                                        type="number"
+                                    />
+                                )}
                                 <Divider />
-                                <ProgressBar
-                                    title="Ticket médio"
-                                    step={meta.ticketMedio}
-                                    steps={meta.ticketMedio}
-                                    type="money"
-                                />
+                                <Text style={styles.metric}>Vendas: {meta.quantidadeVendas}</Text>
                                 <Divider />
-                                <ProgressBar
-                                    title="Prospectos"
-                                    step={meta.quantidadeProspectos}
-                                    steps={meta.metaProspecto}
-                                    type="number"
-                                />
-                                <Divider />
-                                <ProgressBar
-                                    title="Reativos"
-                                    step={meta.quantidadeReativos}
-                                    steps={meta.quantidadeReativos}
-                                    type="number"
-                                />
-                                <Divider />
+                                <Text style={styles.metric}>
+                                    Ticket médio:{' '}
+                                    {meta.ticketMedio.toLocaleString('pt-BR', {
+                                        style: 'currency',
+                                        currency: 'BRL',
+                                    })}
+                                </Text>
                                 <Text style={styles.subtitle}>
-                                    Solicite a atualização da apuração para seu gerente.
+                                    A apuração considera as vendas e devoluções deste vendedor no período.
                                 </Text>
                             </>
                         ) : (
                             <Text style={styles.subtitle}>
-                                Você ainda não possui apuração calculada, verifique com seu gerente.
+                                Não há meta para este período ou vendas recentes associadas ao vendedor.
                             </Text>
                         )}
                     </Container>

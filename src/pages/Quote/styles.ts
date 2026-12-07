@@ -425,12 +425,18 @@ export const QuoteStyles = StyleSheet.create({
         borderWidth: 1,
         borderColor: colors.border,
     },
-    quantityText: {
-        minWidth: 18,
+    quantityInput: {
+        width: 58,
+        height: 32,
+        paddingHorizontal: 4,
         textAlign: 'center',
         fontFamily: 'Inter_700Bold',
         fontSize: 14,
         color: colors.text,
+        backgroundColor: colors.surface,
+        borderWidth: 1,
+        borderColor: colors.border,
+        borderRadius: 8,
     },
     lineTotal: {
         minWidth: 96,

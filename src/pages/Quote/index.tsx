@@ -21,6 +21,11 @@ import { PageResponse } from '../../models/page.response.model';
 import { QuoteResponse } from '../../models/quote.response.model';
 import { StackParams } from '../../types/stack.params';
 import { useQuoteService } from '../../services/quote.service';
+import {
+    adjustSaleQuantity,
+    normalizeSaleQuantity,
+    parseSaleQuantityInput,
+} from '../../utils/sale-quantity';
 import { colors } from '../../theme/colors';
 import {
     QUOTE_FOOTER_HEIGHT,
@@ -41,7 +46,13 @@ const currency = new Intl.NumberFormat('pt-BR', {
 });
 
 const quantity = new Intl.NumberFormat('pt-BR', {
+    minimumFractionDigits: 2,
     maximumFractionDigits: 2,
+});
+const quantityInput = new Intl.NumberFormat('pt-BR', {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+    useGrouping: false,
 });
 
 const documentDigits = (document: string) => document.replace(/\D/g, '');
@@ -54,6 +65,13 @@ const customerInitials = (name: string) =>
         .map((part) => part.charAt(0))
         .join('')
         .toUpperCase();
+
+const getSaleLotSize = (product: Product): number | undefined =>
+    typeof product.fatorVenda === 'number' &&
+    Number.isFinite(product.fatorVenda) &&
+    product.fatorVenda > 0
+        ? product.fatorVenda
+        : undefined;
 
 export default function Quote({ navigation }: Properties) {
     const quoteService = useQuoteService();
@@ -72,6 +90,7 @@ export default function Quote({ navigation }: Properties) {
     const [productSearchError, setProductSearchError] = useState('');
     const [expandedProductCode, setExpandedProductCode] = useState<string>();
     const [lines, setLines] = useState<QuoteLine[]>([]);
+    const [quantityDrafts, setQuantityDrafts] = useState<Record<string, string>>({});
     const [searchingCustomer, setSearchingCustomer] = useState(false);
     const [searchingProducts, setSearchingProducts] = useState(false);
     const [submitting, setSubmitting] = useState(false);
@@ -149,43 +168,86 @@ export default function Quote({ navigation }: Properties) {
     const addProduct = (product: Product) => {
         setError('');
         setLines((current) => {
+            const lotSize = getSaleLotSize(product);
             const existing = current.find((line) => line.product.codigo === product.codigo);
             if (existing) {
                 return current.map((line) =>
                     line.product.codigo === product.codigo
-                        ? { ...line, quantity: line.quantity + 1 }
+                        ? { ...line, quantity: adjustSaleQuantity(line.quantity, 1, lotSize) }
                         : line,
                 );
             }
-            return [...current, { product, quantity: 1 }];
+            return [...current, { product, quantity: normalizeSaleQuantity(1, lotSize) }];
         });
     };
 
     const changeQuantity = (codigo: string, delta: number) => {
         setLines((current) =>
             current
-                .map((line) =>
-                    line.product.codigo === codigo
-                        ? { ...line, quantity: line.quantity + delta }
-                        : line,
-                )
+                .map((line) => {
+                    if (line.product.codigo !== codigo) {
+                        return line;
+                    }
+                    const lotSize = getSaleLotSize(line.product);
+                    return {
+                        ...line,
+                        quantity: adjustSaleQuantity(line.quantity, delta, lotSize),
+                    };
+                })
                 .filter((line) => line.quantity > 0),
         );
     };
 
+    const commitQuantity = (codigo: string) => {
+        const requested = parseSaleQuantityInput(quantityDrafts[codigo] ?? '');
+        if (requested !== undefined) {
+            setLines((current) =>
+                current
+                    .map((line) =>
+                        line.product.codigo === codigo
+                            ? {
+                                  ...line,
+                                  quantity: normalizeSaleQuantity(requested, getSaleLotSize(line.product)),
+                              }
+                            : line,
+                    )
+                    .filter((line) => line.quantity > 0),
+            );
+        }
+        setQuantityDrafts((current) => {
+            const next = { ...current };
+            delete next[codigo];
+            return next;
+        });
+    };
+
     const submit = async () => {
-        if (lines.length === 0) {
+        const submittedLines = lines
+            .map((line) => {
+                const requested = parseSaleQuantityInput(quantityDrafts[line.product.codigo] ?? '');
+                return requested === undefined
+                    ? line
+                    : {
+                          ...line,
+                          quantity: normalizeSaleQuantity(requested, getSaleLotSize(line.product)),
+                      };
+            })
+            .filter((line) => line.quantity > 0);
+
+        if (submittedLines.length === 0) {
             setError('Adicione ao menos um produto ao orçamento.');
             return;
         }
 
+        setLines(submittedLines);
+        setQuantityDrafts({});
         setError('');
         setSubmitting(true);
         try {
             const response = await quoteService.create({
                 codigoCliente: customer?.codigo,
                 lojaCliente: customer?.loja,
-                itens: lines.map((line) => ({
+                itens: submittedLines.map((line) => ({
                     codigoProduto: line.product.codigo,
                     quantidade: line.quantity,
                 })),
@@ -211,6 +273,7 @@ export default function Quote({ navigation }: Properties) {
         setProductSearchError('');
         setExpandedProductCode(undefined);
         setLines([]);
+        setQuantityDrafts({});
         setError('');
     };
 
@@ -482,7 +545,26 @@ export default function Quote({ navigation }: Properties) {
                                                     >
                                                         <Icon name="remove" size={18} color={colors.primary} />
                                                     </Pressable>
-                                                    <Text style={styles.quantityText}>{line.quantity}</Text>
+                                                    <TextInput
+                                                        accessibilityLabel={`Quantidade de ${line.product.descricao}`}
+                                                        keyboardType="decimal-pad"
+                                                        onBlur={() => commitQuantity(line.product.codigo)}
+                                                        onChangeText={(value) =>
+                                                            setQuantityDrafts((current) => ({
+                                                                ...current,
+                                                                [line.product.codigo]: value,
+                                                            }))
+                                                        }
+                                                        onSubmitEditing={() =>
+                                                            commitQuantity(line.product.codigo)
+                                                        }
+                                                        selectTextOnFocus
+                                                        style={styles.quantityInput}
+                                                        value={
+                                                            quantityDrafts[line.product.codigo] ??
+                                                            quantityInput.format(line.quantity)
+                                                        }
+                                                    />
                                                     <Pressable
                                                         accessibilityRole="button"
                                                         accessibilityLabel={`Aumentar ${line.product.descricao}`}
@@ -837,7 +919,7 @@ export default function Quote({ navigation }: Properties) {
                                                 <Text style={styles.secondaryText}>
                                                     Código {product.codigo} · {product.unidade}
                                                     {product.fatorVenda && product.fatorVenda !== 1
-                                                        ? ` · Fator ${product.fatorVenda}`
+                                                        ? ` · Lote de venda ${quantity.format(product.fatorVenda)}`
                                                         : ''}
                                                 </Text>
                                             </View>
@@ -845,7 +927,7 @@ export default function Quote({ navigation }: Properties) {
                                                 accessibilityRole="button"
                                                 accessibilityLabel={
                                                     quoteLine
-                                                        ? `Adicionar mais ${product.descricao}. Quantidade no orçamento: ${quoteLine.quantity}`
+                                                        ? `Adicionar mais ${product.descricao}. Quantidade no orçamento: ${quantity.format(quoteLine.quantity)}`
                                                         : `Adicionar ${product.descricao}`
                                                 }
                                                 onPress={() => addProduct(product)}
@@ -862,7 +944,7 @@ export default function Quote({ navigation }: Properties) {
                                                 />
                                                 {quoteLine ? (
                                                     <Text style={styles.modalAddButtonText}>
-                                                        {quoteLine.quantity}
+                                                        {quantity.format(quoteLine.quantity)}
                                                     </Text>
                                                 ) : null}
                                             </Pressable>

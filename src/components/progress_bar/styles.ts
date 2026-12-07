@@ -4,33 +4,37 @@ import { colors } from '../../theme/colors';
 export const ProgressBarStyles = StyleSheet.create({
     container: {
         flexDirection: 'row',
-        paddingVertical: '1.5%',
+        alignItems: 'center',
+        paddingVertical: 8,
     },
     titles: {
-        flex: 1,
         flexDirection: 'row',
         justifyContent: 'space-between',
+        alignItems: 'center',
+        columnGap: 8,
     },
     title: {
-        fontSize: 12,
+        fontSize: 14,
         fontFamily: 'Inter_500Medium',
         color: colors.primary,
+        flexShrink: 1,
     },
     subTitle: {
-        fontSize: 11,
+        fontSize: 12,
         fontFamily: 'Inter_500Medium',
         color: colors.textSecondary,
+        textAlign: 'right',
+        flexShrink: 1,
     },
     progressBar: {
-        flex: 1,
-        paddingVertical: '1.5%',
+        paddingTop: 6,
     },
     icon: {
-        flex: 1,
+        width: 40,
         alignItems: 'center',
         justifyContent: 'center',
     },
     bar: {
-        flex: 7,
+        flex: 1,
     },
 });

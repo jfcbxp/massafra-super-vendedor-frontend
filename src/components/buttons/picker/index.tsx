@@ -13,6 +13,8 @@ export function Picker<T extends ValueType>(properties: DropDownPickerProps<T>) 
             {...properties}
             textStyle={styles.font}
             labelStyle={styles.font}
+            placeholderStyle={styles.placeholder}
+            dropDownContainerStyle={styles.dropdown}
             maxHeight={320}
             style={styles.picker}
         />

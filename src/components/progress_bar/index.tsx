@@ -43,9 +43,9 @@ export function ProgressBar(properties: Properties) {
         <View style={styles.container}>
             <View style={styles.icon}>
                 {properties.step >= properties.steps ? (
-                    <Icon name="check-box" color={colors.primary} size={32} />
+                    <Icon name="check-circle" color={colors.success} size={24} />
                 ) : (
-                    <Icon name="check-box-outline-blank" color={colors.primary} size={32} />
+                    <Icon name="radio-button-unchecked" color={colors.textSecondary} size={24} />
                 )}
             </View>
             <View style={styles.bar}>
@@ -66,15 +66,18 @@ export function ProgressBar(properties: Properties) {
                     <View
                         style={{
                             width: '100%',
-                            height: 6,
+                            height: 8,
                             backgroundColor: colors.progressTrack,
+                            borderRadius: 4,
+                            overflow: 'hidden',
                         }}
                     >
                         <View
                             style={{
                                 width: progress,
-                                height: 6,
+                                height: 8,
                                 backgroundColor: colors.primary,
+                                borderRadius: 4,
                             }}
                         />
                     </View>

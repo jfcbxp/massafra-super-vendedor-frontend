@@ -43,8 +43,14 @@ export const HomeStyles = StyleSheet.create({
         color: colors.textSecondary,
     },
     metric: {
-        fontSize: 13,
+        fontSize: 14,
         fontFamily: 'Inter_500Medium',
         color: colors.textSecondary,
+        lineHeight: 20,
+    },
+    divider: {
+        height: 1,
+        backgroundColor: colors.border,
+        marginVertical: 7,
     },
 });

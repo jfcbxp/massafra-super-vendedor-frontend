@@ -6,7 +6,6 @@ import { HomeHeader } from '../../components/headers/home';
 import { Container } from '../../components/container';
 import { NavigationButton } from '../../components/buttons/navigation';
 import { ProgressBar } from '../../components/progress_bar';
-import { Divider } from '../../components/divider';
 import { useContext, useEffect, useState } from 'react';
 import { Context } from '../../context';
 import { useMetaService } from '../../services/meta.service';
@@ -83,7 +82,7 @@ export default function Home({ navigation }: Properties) {
                                     period={`${meta.dataInicial} a ${meta.dataFinal}`}
                                     type="date"
                                 />
-                                <Divider />
+                                <View style={styles.divider} />
                                 {meta.metaValor > 0 ? (
                                     <ProgressBar
                                         title="Base de vendas"
@@ -100,7 +99,7 @@ export default function Home({ navigation }: Properties) {
                                         })}
                                     </Text>
                                 )}
-                                <Divider />
+                                <View style={styles.divider} />
                                 {meta.saldoBase > 0 && (
                                     <>
                                         <ProgressBar
@@ -109,11 +108,11 @@ export default function Home({ navigation }: Properties) {
                                             steps={meta.saldoBase}
                                             type="money"
                                         />
-                                        <Divider />
+                                        <View style={styles.divider} />
                                     </>
                                 )}
                                 <Text style={styles.metric}>Peças vendidas: {meta.quantidadeItens}</Text>
-                                <Divider />
+                                <View style={styles.divider} />
                                 {meta.dias > 0 && (
                                     <ProgressBar
                                         title="Dias com venda"
@@ -122,9 +121,9 @@ export default function Home({ navigation }: Properties) {
                                         type="number"
                                     />
                                 )}
-                                <Divider />
+                                <View style={styles.divider} />
                                 <Text style={styles.metric}>Vendas: {meta.quantidadeVendas}</Text>
-                                <Divider />
+                                <View style={styles.divider} />
                                 <Text style={styles.metric}>
                                     Ticket médio:{' '}
                                     {meta.ticketMedio.toLocaleString('pt-BR', {

@@ -61,6 +61,7 @@
       }
     },
     "experiments": {
+      "baseUrl": "/massafra-super-vendedor-frontend",
       "typedRoutes": true
     },
     "extra": {

@@ -13,3 +13,4 @@ RUN  touch /var/run/nginx.pid && \
      chown -R nginx:nginx /var/cache/nginx /var/run/nginx.pid
 USER nginx
 COPY --from=base /app/dist/ /usr/share/nginx/html/massafra-super-vendedor-frontend
+COPY nginx.conf /etc/nginx/conf.d/default.conf

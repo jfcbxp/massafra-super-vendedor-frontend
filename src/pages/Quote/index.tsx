@@ -15,6 +15,7 @@ import {
 } from 'react-native';
 import { MaterialIcons as Icon } from '@expo/vector-icons';
 import { StackScreenProps } from '@react-navigation/stack';
+import ProductImage from '../../components/product-image';
 import { Costumer } from '../../models/costumer.model';
 import { Product } from '../../models/product.model';
 import { PageResponse } from '../../models/page.response.model';
@@ -539,7 +540,11 @@ export default function Quote({ navigation }: Properties) {
                                                 ]}
                                             >
                                                 <View style={styles.quoteProductThumb}>
-                                                    <Icon name="inventory-2" size={21} color={colors.primary} />
+                                                    <ProductImage
+                                                        productCode={line.product.codigo}
+                                                        productName={line.product.descricao}
+                                                        testID={`quote-line-image-${line.product.codigo}`}
+                                                    />
                                                 </View>
                                                 <View style={styles.resultText}>
                                                     <Text style={styles.customerName}>{line.product.descricao}</Text>
@@ -933,7 +938,11 @@ export default function Quote({ navigation }: Properties) {
                                     >
                                         <View style={styles.modalProductHeader}>
                                             <View style={styles.quoteProductThumb}>
-                                                <Icon name="inventory-2" size={22} color={colors.primary} />
+                                                <ProductImage
+                                                    productCode={product.codigo}
+                                                    productName={product.descricao}
+                                                    testID={`quote-product-image-${product.codigo}`}
+                                                />
                                             </View>
                                             <View style={styles.resultText}>
                                                 <Text style={styles.modalProductName}>{product.descricao}</Text>

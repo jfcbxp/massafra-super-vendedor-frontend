@@ -5,6 +5,13 @@ import { stubAppApi, visitAuthenticatedApp } from '../support/app';
 describe('Quote creation', () => {
     beforeEach(() => {
         stubAppApi();
+        cy.intercept({
+            method: 'GET',
+            hostname: '192.168.2.247',
+            port: 9090,
+            pathname: '/javax.faces.resource/upload/produtos/*',
+            query: { ln: 'images' },
+        }, { statusCode: 404 }).as('productImageMissing');
         cy.intercept('GET', '**/super-vendedor/cliente/documento/12345678901*', {
             body: {
                 content: [{
@@ -101,6 +108,15 @@ describe('Quote creation', () => {
         cy.get('[data-testid="quote-product-search"]').type('P001');
         cy.get('[data-testid="quote-search-products"]').click();
         cy.get('[data-testid="quote-product-P001"]').should('be.visible');
+        cy.wait('@productImageMissing')
+            .its('request.url')
+            .should(
+                'equal',
+                'http://192.168.2.247:9090/javax.faces.resource/upload/produtos/P001.jpg.xhtml?ln=images',
+            );
+        cy.get('[data-testid="quote-product-image-P001"] img')
+            .should('have.attr', 'src')
+            .and('not.include', '192.168.2.247:9090');
         cy.get('[data-testid="quote-stock-toggle-P001"]').click();
         cy.get('[data-testid="quote-product-P001"]').should('contain.text', 'Disponível 8');
         cy.get('[aria-label="Adicionar Anel de prata"]').click();
@@ -109,6 +125,10 @@ describe('Quote creation', () => {
             .and('have.css', 'background-color', 'rgb(36, 122, 75)');
         cy.get('[data-testid="quote-submit"]').should('be.visible');
         cy.get('[data-testid="quote-close-product-modal"]').click();
+        cy.wait('@productImageMissing');
+        cy.get('[data-testid="quote-line-image-P001"] img')
+            .should('have.attr', 'src')
+            .and('not.include', '192.168.2.247:9090');
         cy.get('[data-testid="quote-submit"]').click();
 
         cy.wait('@createQuote').its('request.body').should('deep.equal', {

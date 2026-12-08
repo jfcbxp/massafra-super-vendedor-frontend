@@ -39,6 +39,57 @@ const meta = {
     saldoBase: 0,
 };
 
+const wallets = [
+    {
+        id: 1,
+        codigo: 'C001',
+        empresa: 'Empresa A',
+        situacao: 'Ativo',
+        codigoVendedor: 'user123',
+        codigoCliente: 'C001',
+        lojaCliente: '01',
+        nomeCliente: 'Ana Silva',
+        observacao: '',
+        telefone: '11999999999',
+        ultimoCodigoVendedor: 'user123',
+        ultimaEmpresa: 'Empresa A',
+        ultimaCompra: '',
+        nascimento: '',
+    },
+    {
+        id: 2,
+        codigo: 'C002',
+        empresa: 'Empresa A',
+        situacao: 'Ativo',
+        codigoVendedor: 'user123',
+        codigoCliente: 'C002',
+        lojaCliente: '01',
+        nomeCliente: 'ARMANDA VALDO DE SOUSA E SILVA',
+        observacao: '',
+        telefone: '11888888888',
+        ultimoCodigoVendedor: 'user123',
+        ultimaEmpresa: 'Empresa A',
+        ultimaCompra: '06/11/2026',
+        nascimento: '16/05/1961',
+    },
+    {
+        id: 3,
+        codigo: 'C003',
+        empresa: 'Empresa A',
+        situacao: 'Próximo de inatividade',
+        codigoVendedor: 'user123',
+        codigoCliente: 'C003',
+        lojaCliente: '01',
+        nomeCliente: 'ARNALDO CORREA DA SILVA',
+        observacao: '',
+        telefone: '11777777777',
+        ultimoCodigoVendedor: 'user123',
+        ultimaEmpresa: 'Empresa A',
+        ultimaCompra: '08/05/2026',
+        nascimento: '19/03/1975',
+    },
+];
+
 export function stubAppApi() {
     cy.intercept('OPTIONS', '**/super-vendedor/**', {
         statusCode: 204,
@@ -49,34 +100,17 @@ export function stubAppApi() {
         },
     });
     cy.intercept('GET', '**/super-vendedor/meta/user123*', { body: meta });
-    cy.intercept('GET', '**/super-vendedor/carteira/000001/user123', {
-        body: [
-            {
-                id: 1,
-                codigo: 'C001',
-                empresa: 'Empresa A',
-                situacao: 'Ativo',
-                codigoVendedor: 'user123',
-                codigoCliente: 'C001',
-                lojaCliente: '01',
-                nomeCliente: 'Ana Silva',
-                observacao: '',
-                telefone: '',
-                ultimoCodigoVendedor: 'user123',
-                ultimaEmpresa: 'Empresa A',
-                ultimaCompra: '',
-                nascimento: '',
-            },
-        ],
-    });
+    cy.intercept('GET', '**/super-vendedor/carteira/000001/user123*', {
+        body: wallets,
+    }).as('walletItems');
     cy.intercept('GET', '**/super-vendedor/carteira/totalizador/**', {
         body: { total: 1, ativos: 1, preInativos: 0, inativos: 0 },
     });
     cy.intercept('GET', '**/super-vendedor/faturamento/progresso/user123*', {
-        body: [{ periodo: '31/01/2024', total: 100, steps: 100, selected: true }],
+        body: [{ periodo: '31/01/2024', total: 100, selected: true }],
     }).as('billingProgress');
-    cy.intercept('GET', '**/super-vendedor/faturamento/user123/2024-01-31', { body: [] });
-    cy.intercept('GET', '**/super-vendedor/faturamento/totalizador/diario/user123/2024-01-31', {
+    cy.intercept('GET', '**/super-vendedor/faturamento/user123/2024-01-31*', { body: [] });
+    cy.intercept('GET', '**/super-vendedor/faturamento/totalizador/diario/user123/2024-01-31*', {
         body: { quantidade: 0, total: 0, credito: 0, liquido: 0 },
     });
 }

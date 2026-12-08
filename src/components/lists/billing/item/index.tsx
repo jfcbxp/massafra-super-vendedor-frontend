@@ -20,29 +20,29 @@ export function BillingItem({ data }: { data: BillingModel }) {
     let total_valorNCC = checkZeros((data.total - data.valorNCC).toLocaleString('pt-BR'));
 
     return (
-        <View style={styles.container}>
+        <View style={styles.container} testID="billing-item">
             <View style={styles.top}>
                 <Text style={styles.code}>{data.id}</Text>
-                <View style={[styles.box, { backgroundColor: colors.success }]}>
+                <View
+                    style={[styles.box, { backgroundColor: colors.success }]}
+                    testID="billing-item-type"
+                >
                     <Text style={[styles.costumer, { color: 'white' }]}>{data.tipoOrcamento}</Text>
                 </View>
-                <View
-                    style={{
-                        position: 'absolute',
-                        right: 0,
-                    }}
-                >
+            </View>
+            <View style={styles.details}>
+                <Text style={styles.costumerName}>{data.nomeCliente}</Text>
+                <View style={styles.amounts} testID="billing-item-amounts">
                     <Text style={[styles.code, { color: colors.success }]}>R$ {total}</Text>
                     {data.valorNCC > 0 ? (
                         <>
-                            <Text style={[styles.code, { color: colors.danger }]}>R$ {valorNCC}</Text>
+                            <Text style={[styles.code, { color: colors.danger }]}>
+                                R$ {valorNCC}
+                            </Text>
                             <Text style={styles.code}>R$ {total_valorNCC}</Text>
                         </>
                     ) : undefined}
                 </View>
-            </View>
-            <View style={styles.bottom}>
-                <Text style={styles.costumer}>{data.nomeCliente}</Text>
             </View>
         </View>
     );

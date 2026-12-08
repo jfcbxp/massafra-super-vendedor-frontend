@@ -20,7 +20,12 @@ export const ItemsStyles = StyleSheet.create({
         flexDirection: 'row',
         alignItems: 'center',
         justifyContent: 'space-between',
+        width: '100%',
         gap: spacing.sm,
+    },
+    details: {
+        flex: 1,
+        minWidth: 0,
     },
     code: {
         fontSize: fontSizes.body,

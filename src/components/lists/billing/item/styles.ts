@@ -15,12 +15,11 @@ export const BillingItemStyles = StyleSheet.create({
         flexDirection: 'row',
         alignItems: 'center',
         justifyContent: 'space-between',
-        marginBottom: spacing.xs,
+        marginBottom: spacing.sm,
     },
-    bottom: {
+    details: {
         flexDirection: 'row',
-        alignItems: 'center',
-        justifyContent: 'space-between',
+        alignItems: 'flex-start',
         gap: spacing.sm,
     },
     code: {
@@ -32,6 +31,17 @@ export const BillingItemStyles = StyleSheet.create({
         fontSize: fontSizes.caption,
         fontFamily: 'Inter_500Medium',
         color: colors.textSecondary,
+    },
+    costumerName: {
+        flex: 1,
+        minWidth: 0,
+        fontSize: fontSizes.caption,
+        fontFamily: 'Inter_500Medium',
+        color: colors.textSecondary,
+    },
+    amounts: {
+        alignItems: 'flex-end',
+        flexShrink: 0,
     },
     box: {
         paddingVertical: spacing.xs,

@@ -29,6 +29,7 @@ export function VerticalBar(properties: Properties) {
                 }}
                 style={[styles.bar, { height: progress }]}
                 disabled={properties.selected}
+                testID={`billing-bar-${day}`}
             >
                 {properties.selected ? <View style={styles.selected} /> : undefined}
             </TouchableOpacity>

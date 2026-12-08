@@ -16,7 +16,7 @@ export function WalletItem({ data }: { data: Wallet }) {
               : colors.danger;
 
     return (
-        <View style={styles.container}>
+        <View style={styles.container} testID="wallet-item">
             <View style={styles.top}>
                 <View style={{ flexDirection: 'row', gap: spacing.xs }}>
                     <Text style={styles.code}>{data.id}</Text>
@@ -33,14 +33,14 @@ export function WalletItem({ data }: { data: Wallet }) {
                 </View>
             </View>
             <View style={styles.bottom}>
-                <View>
+                <View style={styles.details}>
                     <Text style={styles.costumer}>{shorten(data.nomeCliente)}</Text>
                     {data.nascimento ? <Text style={styles.costumer}>Nascimento: {data.nascimento}</Text> : undefined}
                     {data.ultimaCompra ? (
                         <Text style={styles.costumer}>Última compra: {data.ultimaCompra}</Text>
                     ) : undefined}
                 </View>
-                <View style={IconsStyles.icons}>
+                <View style={IconsStyles.icons} testID="wallet-contact-actions">
                     {data.telefone ? <ContactIcons phone={data.telefone} costumer={data.nomeCliente} /> : undefined}
                 </View>
             </View>

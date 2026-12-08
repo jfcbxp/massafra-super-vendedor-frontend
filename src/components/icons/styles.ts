@@ -5,8 +5,7 @@ import { radii, spacing } from '../../theme/tokens';
 export const IconsStyles = StyleSheet.create({
     icons: {
         flexDirection: 'row',
-        position: 'relative',
-        right: 0,
+        flexShrink: 0,
         gap: spacing.lg,
     },
     icon: {

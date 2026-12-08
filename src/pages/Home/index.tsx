@@ -1,4 +1,4 @@
-import { StatusBar, View, Text, Pressable } from 'react-native';
+import { StatusBar, View, Text, Pressable, ScrollView, useWindowDimensions } from 'react-native';
 import { MaterialIcons as Icon } from '@expo/vector-icons';
 import { StackScreenProps } from '@react-navigation/stack';
 import { StackParams } from '../../types/stack.params';
@@ -18,6 +18,7 @@ interface Properties extends StackScreenProps<StackParams, 'Home'> {}
 
 export default function Home({ navigation }: Properties) {
     const context = useContext(Context);
+    const { height } = useWindowDimensions();
     const [meta, setMeta] = useState<Meta>();
     const metaService = useMetaService();
 
@@ -45,9 +46,14 @@ export default function Home({ navigation }: Properties) {
     const metricTargets = meta ? getHomeMetricTargets(meta.empresa) : undefined;
 
     return (
-        <View style={styles.container}>
+        <View style={[styles.container, { maxHeight: height }]}>
             <HomeHeader type={meta?.tipoVendedor} />
-            <View style={styles.body}>
+            <ScrollView
+                testID="home-content-scroll"
+                style={styles.body}
+                contentContainerStyle={styles.bodyContent}
+                showsVerticalScrollIndicator={false}
+            >
                 <View style={styles.navigator} testID="home-navigation">
                     <Pressable
                         accessibilityRole="button"
@@ -185,7 +191,7 @@ export default function Home({ navigation }: Properties) {
                         )}
                     </Container>
                 </View>
-            </View>
+            </ScrollView>
             <StatusBar barStyle="light-content" />
         </View>
     );

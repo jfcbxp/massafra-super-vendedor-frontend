@@ -1,5 +1,5 @@
 import { StackScreenProps } from '@react-navigation/stack';
-import { StatusBar, View } from 'react-native';
+import { StatusBar, View, useWindowDimensions } from 'react-native';
 import { StackParams } from '../../types/stack.params';
 import { WalletStyles as styles } from './styles';
 import { Picker } from '../../components/buttons/picker';
@@ -18,6 +18,7 @@ interface Properties extends StackScreenProps<StackParams, 'Wallet'> {}
 
 export default function Wallet({ navigation }: Properties) {
     const context = useContext(Context);
+    const { height } = useWindowDimensions();
     const [items, setItems] = useState<ItemType<WalletStatusEnum>[]>();
     const [value, setValue] = useState(WalletStatusEnum.TODOS);
     const [open, setOpen] = useState(false);
@@ -90,7 +91,7 @@ export default function Wallet({ navigation }: Properties) {
     };
 
     return (
-        <View style={styles.container}>
+        <View style={[styles.container, { maxHeight: height }]}>
             <View style={styles.top}>
                 <WalletHeader
                     total={totalizer?.total ?? 0}

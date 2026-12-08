@@ -64,6 +64,7 @@ module.exports = {
   StyleSheet,
   Animated,
   Dimensions,
+  useWindowDimensions: () => Dimensions.get('window'),
   Linking,
   Keyboard,
   AppState,

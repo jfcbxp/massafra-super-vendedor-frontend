@@ -53,6 +53,11 @@ describe('Home Page', () => {
       expect(getByText('Novo orçamento')).toBeTruthy();
     });
 
+    it('should provide a scrollable area for the home content', async () => {
+      const { getByTestId } = await render(<Home navigation={mockNavigation} route={mockRoute} />);
+      expect(getByTestId('home-content-scroll')).toBeTruthy();
+    });
+
     it('should navigate to the wallet screen', async () => {
       const { getByTestId } = await render(<Home navigation={mockNavigation} route={mockRoute} />);
       fireEvent.press(getByTestId('nav-button-carteira'));

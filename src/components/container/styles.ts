@@ -4,7 +4,6 @@ import { fontSizes, radii, spacing } from '../../theme/tokens';
 
 export const ContainerStyles = StyleSheet.create({
     container: {
-        flex: 1,
         width: '100%',
         padding: spacing.md,
         borderRadius: radii.lg,
@@ -23,7 +22,9 @@ export const ContainerStyles = StyleSheet.create({
         fontFamily: 'Inter_700Bold',
         color: colors.primary,
     },
-    scrollContent: {
+    content: {
+        paddingTop: spacing.sm,
         paddingBottom: spacing.sm,
+        gap: spacing.xs,
     },
 });

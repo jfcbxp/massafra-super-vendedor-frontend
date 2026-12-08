@@ -1,5 +1,5 @@
 import { StackScreenProps } from '@react-navigation/stack';
-import { StatusBar, View, Text } from 'react-native';
+import { StatusBar, View, Text, useWindowDimensions } from 'react-native';
 import { StackParams } from '../../types/stack.params';
 import { BillingStyles as styles } from './styles';
 import { MaterialIcons as Icon } from '@expo/vector-icons';
@@ -20,6 +20,7 @@ interface Properties extends StackScreenProps<StackParams, 'Billing'> {}
 
 export default function Billing({ navigation }: Properties) {
     const context = useContext(Context);
+    const { height } = useWindowDimensions();
     const [billingProgresses, setBillingProgresses] = useState<BillingProgress[]>();
     const [billings, setBillings] = useState<BillingModel[]>();
     const [data, setData] = useState<BillingProgress[] | undefined>();
@@ -141,12 +142,12 @@ export default function Billing({ navigation }: Properties) {
     let liquido = dailyTotalizer ? checkZeros(dailyTotalizer.liquido.toLocaleString('pt-BR')) : 0;
 
     return (
-        <View style={styles.container}>
+        <View style={[styles.container, { maxHeight: height }]}>
             <View style={styles.top}>
                 <BillingHeader data={data} />
             </View>
             <View style={styles.bottom}>
-                <View style={styles.overview}>
+                <View style={styles.overview} testID="billing-overview">
                     <View style={styles.overviewIconColumn}>
                         <View style={styles.overviewIcon}>
                             <Icon name="bar-chart" color={colors.primary} size={24} />

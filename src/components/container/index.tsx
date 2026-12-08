@@ -1,4 +1,4 @@
-import { View, Text, ScrollView, GestureResponderEvent } from 'react-native';
+import { View, Text, GestureResponderEvent } from 'react-native';
 import { Divider } from '../divider';
 import { ContainerStyles as styles } from './styles';
 import { colors } from '../../theme/colors';
@@ -27,9 +27,7 @@ export function Container(properties: Properties) {
                 ) : undefined}
             </View>
             <Divider />
-            <ScrollView style={{ flex: 1 }} contentContainerStyle={styles.scrollContent}>
-                {properties.children}
-            </ScrollView>
+            <View style={styles.content}>{properties.children}</View>
         </View>
     );
 }

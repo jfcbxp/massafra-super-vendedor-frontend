@@ -10,9 +10,13 @@ export const HomeStyles = StyleSheet.create({
     body: {
         flex: 1,
         minHeight: 0,
+    },
+    bodyContent: {
+        flexGrow: 1,
         paddingHorizontal: spacing.md,
         alignItems: 'center',
         justifyContent: 'flex-start',
+        paddingBottom: spacing.md,
     },
     navigator: {
         gap: spacing.md,
@@ -64,10 +68,9 @@ export const HomeStyles = StyleSheet.create({
         width: '100%',
     },
     bottom: {
-        flex: 1,
-        minHeight: 0,
         maxWidth: contentWidth,
         width: '100%',
+        marginBottom: spacing.md,
     },
     title: {
         fontSize: fontSizes.caption,

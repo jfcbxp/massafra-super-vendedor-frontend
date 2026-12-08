@@ -1,4 +1,4 @@
-import { Image, StatusBar, Text, View } from 'react-native';
+import { Image, StatusBar, Text, View, useWindowDimensions } from 'react-native';
 import { StackScreenProps } from '@react-navigation/stack';
 import { StackParams } from '../../types/stack.params';
 import { SignInStyles as styles } from './styles';
@@ -17,6 +17,7 @@ const companies = [
 ];
 
 export default function SignIn({ navigation }: Properties) {
+    const { height } = useWindowDimensions();
     const [code, setCode] = useState('');
     const [password, setPassword] = useState('');
     const [company, setCompany] = useState<string | null>(null);
@@ -34,7 +35,7 @@ export default function SignIn({ navigation }: Properties) {
     };
 
     return (
-        <View style={styles.container}>
+        <View style={[styles.container, { maxHeight: height }]}>
             <View style={styles.content}>
                 <View style={styles.brand}>
                     <View style={styles.logoWrap}>

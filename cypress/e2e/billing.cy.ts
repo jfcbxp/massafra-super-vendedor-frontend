@@ -17,5 +17,6 @@ describe('Faturamento web', () => {
     it('mantém o título visível em viewport mobile', () => {
         cy.viewport(375, 812);
         cy.get('[data-testid="billing-title"]').should('be.visible');
+        cy.get('[data-testid="billing-overview"]').should('be.visible');
     });
 });

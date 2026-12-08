@@ -1,0 +1,25 @@
+{
+  "home": {
+    "header": {
+      "title": "Massafra Super Vendedor",
+      "subtitle": "Gerencie sua carteira e agende atendimentos"
+    },
+    "sections": [
+      {
+        "title": "Agendamentos",
+        "icon": "calendar",
+        "action": "/schedule"
+      },
+      {
+        "title": "Faturamento",
+        "icon": "dollar-sign",
+        "action": "/billing"
+      },
+      {
+        "title": "Carteira",
+        "icon": "users",
+        "action": "/wallet"
+      }
+    ]
+  }
+}

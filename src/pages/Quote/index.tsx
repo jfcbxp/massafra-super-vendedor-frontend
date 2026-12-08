@@ -26,6 +26,7 @@ import {
     normalizeSaleQuantity,
     parseSaleQuantityInput,
 } from '../../utils/sale-quantity';
+import { isStockUnavailable } from '../../utils/product-stock';
 import { colors } from '../../theme/colors';
 import {
     QUOTE_FOOTER_HEIGHT,
@@ -916,6 +917,11 @@ export default function Quote({ navigation }: Properties) {
                                     { label: 'À vista', value: product.precoAvista },
                                     { label: 'Promocional', value: product.precoPromocional },
                                 ].filter((price) => typeof price.value === 'number' && price.value > 0);
+                                const stockSummary = [
+                                    { label: 'Loja', value: product.estoqueLoja },
+                                    { label: 'Galpão', value: product.estoqueGalpao },
+                                    { label: 'C. Massafra', value: product.estoqueCMassafra },
+                                ];
                                 const expanded = expandedProductCode === product.codigo;
 
                                 return (
@@ -994,24 +1000,28 @@ export default function Quote({ navigation }: Properties) {
                                         </View>
 
                                         <View style={styles.stockSummary}>
-                                            <View style={styles.stockSummaryItem}>
-                                                <Text style={styles.stockSummaryLabel}>Loja</Text>
-                                                <Text style={styles.stockSummaryValue}>
-                                                    {quantity.format(product.estoqueLoja ?? 0)}
-                                                </Text>
-                                            </View>
-                                            <View style={styles.stockSummaryItem}>
-                                                <Text style={styles.stockSummaryLabel}>Galpão</Text>
-                                                <Text style={styles.stockSummaryValue}>
-                                                    {quantity.format(product.estoqueGalpao ?? 0)}
-                                                </Text>
-                                            </View>
-                                            <View style={styles.stockSummaryItem}>
-                                                <Text style={styles.stockSummaryLabel}>C. Massafra</Text>
-                                                <Text style={styles.stockSummaryValue}>
-                                                    {quantity.format(product.estoqueCMassafra ?? 0)}
-                                                </Text>
-                                            </View>
+                                            {stockSummary.map(({ label, value }) => {
+                                                const unavailable = isStockUnavailable(value);
+                                                return (
+                                                    <View
+                                                        key={label}
+                                                        style={[
+                                                            styles.stockSummaryItem,
+                                                            unavailable && styles.stockSummaryItemUnavailable,
+                                                        ]}
+                                                    >
+                                                        <Text style={styles.stockSummaryLabel}>{label}</Text>
+                                                        <Text
+                                                            style={[
+                                                                styles.stockSummaryValue,
+                                                                unavailable && styles.stockSummaryValueUnavailable,
+                                                            ]}
+                                                        >
+                                                            {quantity.format(value ?? 0)}
+                                                        </Text>
+                                                    </View>
+                                                );
+                                            })}
                                         </View>
 
                                         <Pressable

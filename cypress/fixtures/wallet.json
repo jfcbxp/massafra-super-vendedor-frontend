@@ -1,0 +1,36 @@
+{
+  "wallet": {
+    "header": {
+      "title": "Carteira",
+      "total": "R$ 25.800,00"
+    },
+    "cards": [
+      {
+        "type": "Visa",
+        "number": "**** **** **** 4242",
+        "balance": "R$ 12.300,00",
+        "status": "ativa"
+      },
+      {
+        "type": "Mastercard",
+        "number": "**** **** **** 8888",
+        "balance": "R$ 13.500,00",
+        "status": "ativa"
+      }
+    ],
+    "transactions": [
+      {
+        "type": "entrada",
+        "amount": "R$ 1.200,00",
+        "description": "Pagamento Cliente A",
+        "date": "2024-11-26"
+      },
+      {
+        "type": "saida",
+        "amount": "R$ 500,00",
+        "description": "Despesa Operacional",
+        "date": "2024-11-25"
+      }
+    ]
+  }
+}

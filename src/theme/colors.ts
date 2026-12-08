@@ -13,4 +13,5 @@ export const colors = {
     progressTrack: '#E9D1C0',
     success: '#247A4B',
     danger: '#B42318',
+    dangerLight: '#FDECEA',
 };

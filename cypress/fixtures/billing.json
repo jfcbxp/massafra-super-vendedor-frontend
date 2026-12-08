@@ -1,0 +1,28 @@
+{
+  "billing": {
+    "header": {
+      "title": "Faturamento"
+    },
+    "stats": {
+      "revenue": "R$ 12.500,00",
+      "transactions": "45",
+      "growth": "+12%"
+    },
+    "invoices": [
+      {
+        "id": "INV-001",
+        "customer": "Empresa ABC",
+        "amount": "R$ 1.200,00",
+        "status": "pago",
+        "date": "2024-11-25"
+      },
+      {
+        "id": "INV-002",
+        "customer": "Empresa XYZ",
+        "amount": "R$ 850,00",
+        "status": "pendente",
+        "date": "2024-11-26"
+      }
+    ]
+  }
+}

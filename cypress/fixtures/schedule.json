@@ -1,0 +1,22 @@
+{
+  "schedule": {
+    "header": {
+      "title": "Agendamentos"
+    },
+    "tabs": ["Hoje", "Amanhã", "Esta semana"],
+    "appointments": [
+      {
+        "id": "1",
+        "customer": "Maria Silva",
+        "time": "10:00",
+        "status": "confirmado"
+      },
+      {
+        "id": "2",
+        "customer": "João Souza",
+        "time": "14:30",
+        "status": "confirmado"
+      }
+    ]
+  }
+}

@@ -843,6 +843,10 @@ export const QuoteStyles = StyleSheet.create({
         borderWidth: 1,
         borderColor: colors.border,
     },
+    stockSummaryItemUnavailable: {
+        borderColor: colors.danger,
+        backgroundColor: colors.dangerLight,
+    },
     stockSummaryLabel: {
         fontFamily: 'Inter_500Medium',
         fontSize: 11,
@@ -853,6 +857,9 @@ export const QuoteStyles = StyleSheet.create({
         fontFamily: 'Inter_700Bold',
         fontSize: 13,
         color: colors.text,
+    },
+    stockSummaryValueUnavailable: {
+        color: colors.danger,
     },
     stockDetailsButton: {
         minHeight: 34,

@@ -8,6 +8,7 @@ export default defineConfig({
     include: [
       'src/__tests__/services/**/*.test.ts',
       'src/__tests__/models/**/*.test.ts',
+      'src/__tests__/utils/**/*.test.ts',
       'src/__tests__/services.test.ts',
       'src/__tests__/models.test.ts',
     ],

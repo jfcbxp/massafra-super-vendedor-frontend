@@ -1,0 +1,25 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "strict": true,
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["./cypress/e2e/*"]
+    },
+    "typeRoots": [
+      "./node_modules/@types",
+      "./node_modules/cypress/types"
+    ],
+    "types": ["cypress"]
+  },
+  "include": [
+    "e2e/**/*.ts",
+    "fixtures/**/*.ts",
+    "fixtures/**/*.d.ts",
+    "support/**/*.ts"
+  ],
+  "exclude": [
+    "node_modules"
+  ]
+}

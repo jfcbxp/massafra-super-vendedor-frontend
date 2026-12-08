@@ -1,0 +1,1 @@
+﻿import { defineConfig } from "@playwright/test";export default defineConfig({  timeout: 15 * 1000,  expect: {       timeout: 1500,     },  projects: [     {       name: "chromium",       use: {         browserName: "chromium",       },     },   ],});

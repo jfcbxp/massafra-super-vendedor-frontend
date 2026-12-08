@@ -1,10 +1,11 @@
-import { View, Text, TouchableOpacity } from 'react-native';
+import { View, Text } from 'react-native';
 import { Wallet } from '../../../../models/wallet.model';
 import { shorten } from '../../../../services/shorten.service';
 import { IconsStyles } from '../../../icons/styles';
 import { ContactIcons } from '../../../icons';
 import { ItemsStyles as styles } from '../../items/styles';
 import { colors } from '../../../../theme/colors';
+import { spacing } from '../../../../theme/tokens';
 
 export function WalletItem({ data }: { data: Wallet }) {
     const statusColor =
@@ -15,9 +16,9 @@ export function WalletItem({ data }: { data: Wallet }) {
               : colors.danger;
 
     return (
-        <TouchableOpacity style={styles.container} onPress={() => {}}>
+        <View style={styles.container}>
             <View style={styles.top}>
-                <View style={{ flexDirection: 'row', gap: 8 }}>
+                <View style={{ flexDirection: 'row', gap: spacing.xs }}>
                     <Text style={styles.code}>{data.id}</Text>
                     <View
                         style={[
@@ -43,6 +44,6 @@ export function WalletItem({ data }: { data: Wallet }) {
                     {data.telefone ? <ContactIcons phone={data.telefone} costumer={data.nomeCliente} /> : undefined}
                 </View>
             </View>
-        </TouchableOpacity>
+        </View>
     );
 }

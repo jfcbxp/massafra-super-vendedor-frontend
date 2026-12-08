@@ -147,30 +147,16 @@ export default function Billing({ navigation }: Properties) {
             </View>
             <View style={styles.bottom}>
                 <View style={styles.overview}>
-                    <View style={{ flex: 1 }}>
-                        <Icon
-                            name="bar-chart"
-                            color={colors.primary}
-                            size={36}
-                            style={{
-                                padding: 8,
-                                backgroundColor: colors.brandYellow,
-                                borderRadius: 90,
-                                alignSelf: 'center',
-                            }}
-                        />
+                    <View style={styles.overviewIconColumn}>
+                        <View style={styles.overviewIcon}>
+                            <Icon name="bar-chart" color={colors.primary} size={24} />
+                        </View>
                     </View>
-                    <View style={{ flex: 3 }}>
+                    <View style={styles.overviewContent}>
                         <Text style={styles.overview_1}>{element?.periodo}</Text>
                         <View style={styles.overview_box}>
                             {dailyTotalizer && liquido != 'R$ 0,00' ? (
                                 <Text style={styles.overview_2}>R$ {liquido}</Text>
-                            ) : undefined}
-                            {false ? (
-                                <View style={styles.overview_inner_box}>
-                                    <Icon name="arrow-upward" color={colors.success} size={18} />
-                                    <Text style={styles.overview_3}>10%</Text>
-                                </View>
                             ) : undefined}
                         </View>
                     </View>

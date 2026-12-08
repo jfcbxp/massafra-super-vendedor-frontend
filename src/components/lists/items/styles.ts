@@ -1,37 +1,40 @@
 import { StyleSheet } from 'react-native';
 import { colors } from '../../../theme/colors';
+import { fontSizes, radii, spacing } from '../../../theme/tokens';
 
 export const ItemsStyles = StyleSheet.create({
     container: {
-        flex: 1,
         backgroundColor: colors.surface,
-        borderRadius: 8,
-        marginVertical: '2.5%',
-        padding: '2.5%',
+        borderRadius: radii.md,
+        borderWidth: 1,
+        borderColor: colors.border,
+        padding: spacing.sm,
     },
     top: {
         flexDirection: 'row',
-        marginBottom: '2.5%',
+        alignItems: 'center',
+        marginBottom: spacing.xs,
         justifyContent: 'space-between',
     },
     bottom: {
         flexDirection: 'row',
+        alignItems: 'center',
         justifyContent: 'space-between',
+        gap: spacing.sm,
     },
     code: {
-        fontSize: 12,
+        fontSize: fontSizes.body,
         fontFamily: 'Inter_500Medium',
         color: colors.text,
     },
     costumer: {
-        fontSize: 10,
+        fontSize: fontSizes.caption,
         fontFamily: 'Inter_500Medium',
         color: colors.textSecondary,
     },
     box: {
-        paddingVertical: 2,
-        paddingHorizontal: 6,
-        marginHorizontal: 4,
-        borderRadius: 4,
+        paddingVertical: spacing.xs,
+        paddingHorizontal: spacing.xs,
+        borderRadius: radii.sm,
     },
 });

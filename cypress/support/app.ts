@@ -17,6 +17,7 @@ const meta = {
     codigoVendedor: 'user123',
     codigo: 'user123',
     dias: 31,
+    diasTrabalhados: 15,
     metaValor: 10000,
     metaProspecto: 10,
     metaQuantidadePecas: 100,
@@ -47,11 +48,7 @@ export function stubAppApi() {
             'access-control-allow-headers': 'Authorization, Content-Type, ngrok-skip-browser-warning',
         },
     });
-    cy.intercept('GET', '**/super-vendedor/meta/user123', { body: meta });
-    cy.intercept('GET', '**/super-vendedor/agendamento/user123', { body: [] });
-    cy.intercept('GET', '**/super-vendedor/agendamento/totalizador/**', {
-        body: { total: 0, previstos: 0, faltas: 0, chegadas: 0 },
-    });
+    cy.intercept('GET', '**/super-vendedor/meta/user123*', { body: meta });
     cy.intercept('GET', '**/super-vendedor/carteira/000001/user123', {
         body: [
             {
@@ -59,7 +56,6 @@ export function stubAppApi() {
                 codigo: 'C001',
                 empresa: 'Empresa A',
                 situacao: 'Ativo',
-                ultimoAgendamento: '',
                 codigoVendedor: 'user123',
                 codigoCliente: 'C001',
                 lojaCliente: '01',
@@ -76,7 +72,7 @@ export function stubAppApi() {
     cy.intercept('GET', '**/super-vendedor/carteira/totalizador/**', {
         body: { total: 1, ativos: 1, preInativos: 0, inativos: 0 },
     });
-    cy.intercept('GET', '**/super-vendedor/faturamento/progresso/user123', {
+    cy.intercept('GET', '**/super-vendedor/faturamento/progresso/user123*', {
         body: [{ periodo: '31/01/2024', total: 100, steps: 100, selected: true }],
     }).as('billingProgress');
     cy.intercept('GET', '**/super-vendedor/faturamento/user123/2024-01-31', { body: [] });

@@ -14,20 +14,22 @@ interface Properties {
 export function Container(properties: Properties) {
     return (
         <View style={styles.container}>
-            <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+            <View style={styles.header}>
                 <Text style={styles.title}>{properties.title}</Text>
                 {properties.onReload && !properties.disabled ? (
                     <Icon
                         name="reload"
                         color={colors.primary}
-                        size={32}
+                        size={24}
                         disabled={properties.disabled}
                         onPress={properties.onReload}
                     />
                 ) : undefined}
             </View>
             <Divider />
-            <ScrollView style={{ flex: 1 }}>{properties.children}</ScrollView>
+            <ScrollView style={{ flex: 1 }} contentContainerStyle={styles.scrollContent}>
+                {properties.children}
+            </ScrollView>
         </View>
     );
 }

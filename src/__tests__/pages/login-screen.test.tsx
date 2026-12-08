@@ -44,12 +44,12 @@ describe('SignIn Page', () => {
 
     it('should display welcome text', async () => {
       const { getByText } = await render(<SignIn navigation={mockNavigation} route={mockRoute} />);
-      expect(getByText('Olá,')).toBeTruthy();
+      expect(getByText('Olá, vendedor')).toBeTruthy();
     });
 
     it('should display login button', async () => {
       const { getByText } = await render(<SignIn navigation={mockNavigation} route={mockRoute} />);
-      expect(getByText('ENTRAR')).toBeTruthy();
+      expect(getByText('Entrar')).toBeTruthy();
     });
 
     it('should offer the Massafra and Design stores', async () => {

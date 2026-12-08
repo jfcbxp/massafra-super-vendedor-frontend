@@ -1,22 +1,22 @@
 import { StyleSheet } from 'react-native';
 import { colors } from '../../../theme/colors';
+import { fontSizes, radii, spacing } from '../../../theme/tokens';
 
 export const ButtonStyles = StyleSheet.create({
     button: {
         width: '100%',
+        minHeight: 48,
         backgroundColor: colors.primary,
         alignItems: 'center',
         justifyContent: 'center',
-        paddingVertical: 12,
-        paddingHorizontal: 32,
-        borderRadius: 90,
-        elevation: 3,
-        marginTop: 16,
+        paddingHorizontal: spacing.md,
+        borderRadius: radii.md,
+        elevation: 1,
+        marginTop: spacing.sm,
     },
     text: {
-        fontSize: 16,
+        fontSize: fontSizes.bodyLarge,
         fontFamily: 'Inter_700Bold',
-        letterSpacing: 0.25,
-        color: 'white',
+        color: colors.surface,
     },
 });

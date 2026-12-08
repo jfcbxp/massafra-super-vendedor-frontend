@@ -1,4 +1,5 @@
-import { StatusBar, View, Text } from 'react-native';
+import { StatusBar, View, Text, Pressable } from 'react-native';
+import { MaterialIcons as Icon } from '@expo/vector-icons';
 import { StackScreenProps } from '@react-navigation/stack';
 import { StackParams } from '../../types/stack.params';
 import { HomeStyles as styles } from './styles';
@@ -11,6 +12,7 @@ import { Context } from '../../context';
 import { useMetaService } from '../../services/meta.service';
 import { Meta } from '../../models/meta.model';
 import { getHomeMetricTargets } from '../../utils/home-metric-targets';
+import { colors } from '../../theme/colors';
 
 interface Properties extends StackScreenProps<StackParams, 'Home'> {}
 
@@ -47,27 +49,34 @@ export default function Home({ navigation }: Properties) {
             <HomeHeader type={meta?.tipoVendedor} />
             <View style={styles.body}>
                 <View style={styles.navigator} testID="home-navigation">
-                    <NavigationButton
-                        title="Faturamento"
-                        icon="bar-chart"
-                        onPress={() => {
-                            navigation.navigate('Billing');
-                        }}
-                    />
-                    <NavigationButton
-                        title="Orçamento"
-                        icon="shopping-cart"
-                        onPress={() => {
-                            navigation.navigate('Quote');
-                        }}
-                    />
-                    <NavigationButton
-                        title="Carteira"
-                        icon="account-balance-wallet"
-                        onPress={() => {
-                            navigation.navigate('Wallet');
-                        }}
-                    />
+                    <Pressable
+                        accessibilityRole="button"
+                        accessibilityLabel="Criar um novo orçamento"
+                        onPress={() => navigation.navigate('Quote')}
+                        style={styles.quoteAction}
+                        testID="nav-button-orçamento"
+                    >
+                        <View style={styles.quoteActionIcon}>
+                            <Icon name="shopping-cart" size={24} color={colors.surface} />
+                        </View>
+                        <View style={styles.quoteActionCopy}>
+                            <Text style={styles.quoteActionTitle}>Novo orçamento</Text>
+                            <Text style={styles.quoteActionSubtitle}>Monte sua proposta em poucos passos</Text>
+                        </View>
+                        <Icon name="chevron-right" size={24} color={colors.surface} />
+                    </Pressable>
+                    <View style={styles.quickActions}>
+                        <NavigationButton
+                            title="Faturamento"
+                            icon="bar-chart"
+                            onPress={() => navigation.navigate('Billing')}
+                        />
+                        <NavigationButton
+                            title="Carteira"
+                            icon="account-balance-wallet"
+                            onPress={() => navigation.navigate('Wallet')}
+                        />
+                    </View>
                 </View>
                 <View style={styles.bottom}>
                     <Container title="Apuração" onReload={reload} disabled={meta ? true : false}>

@@ -1,46 +1,46 @@
-import { Dimensions, StyleSheet } from 'react-native';
+import { StyleSheet } from 'react-native';
 import { colors } from '../../theme/colors';
+import { contentWidth, radii, spacing } from '../../theme/tokens';
 
 export const WalletStyles = StyleSheet.create({
     container: {
         flex: 1,
-        maxHeight: Dimensions.get('window').height,
         backgroundColor: colors.background,
     },
     top: {
-        flex: 0.8,
+        flex: 0.85,
         backgroundColor: colors.primary,
-        paddingHorizontal: '2.5%',
+        paddingHorizontal: spacing.md,
+        paddingVertical: spacing.xs,
         alignItems: 'center',
         justifyContent: 'center',
+        borderBottomLeftRadius: radii.lg,
+        borderBottomRightRadius: radii.lg,
     },
     bottom: {
-        flex: 1.2,
-        paddingHorizontal: '2.5%',
+        flex: 1.15,
+        minHeight: 0,
+        paddingHorizontal: spacing.md,
+        paddingTop: spacing.sm,
         alignItems: 'center',
-        justifyContent: 'center',
+        justifyContent: 'flex-start',
     },
     overview: {
-        flex: 0.3,
+        minHeight: 72,
+        justifyContent: 'center',
+        padding: spacing.xs,
         backgroundColor: colors.surface,
-        alignItems: 'center',
-        justifyContent: 'space-around',
-        marginTop: '1.5%',
-        marginHorizontal: '2.5%',
-        borderRadius: 8,
-        maxWidth: 550,
+        borderRadius: radii.md,
+        borderWidth: 1,
+        borderColor: colors.border,
+        marginBottom: spacing.xs,
+        maxWidth: contentWidth,
         width: '100%',
     },
     list: {
-        flex: 1.6,
-        margin: '1.5%',
-        zIndex: -1,
-        maxWidth: 550,
+        flex: 1,
+        minHeight: 0,
         width: '100%',
-    },
-    overviewText: {
-        fontSize: 24,
-        fontFamily: 'Inter_700Bold',
-        color: colors.primary,
+        maxWidth: contentWidth,
     },
 });

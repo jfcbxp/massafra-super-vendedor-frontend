@@ -1,6 +1,4 @@
 import { defineConfig } from 'cypress';
-import fs from 'fs';
-import path from 'path';
 
 export default defineConfig({
   e2e: {
@@ -26,14 +24,6 @@ export default defineConfig({
         }
         return launchOptions;
       });
-
-      try {
-        const mocksPath = path.join(process.cwd(), 'cypress/e2e/fixtures/mocks.js');
-        fs.readFileSync(mocksPath, 'utf8');
-        console.log('Mock file loaded successfully.');
-      } catch (e) {
-        console.log('Nenhum arquivo de mocks encontrado. Rodando sem mocks.');
-      }
 
       return config;
     },

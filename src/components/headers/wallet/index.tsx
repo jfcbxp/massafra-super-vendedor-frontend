@@ -1,5 +1,4 @@
-import { View, Text } from 'react-native';
-import { Divider } from '../../divider';
+import { View, Text, Pressable } from 'react-native';
 import { WalletHeaderStyles as styles } from './styles';
 import { MaterialIcons as Icon } from '@expo/vector-icons';
 import { useNavigation } from '@react-navigation/native';
@@ -19,49 +18,32 @@ export function WalletHeader(properties: Properties) {
     return (
         <View style={styles.container}>
             <View style={styles.head}>
-                <Icon
-                    name="chevron-left"
-                    color="white"
-                    size={48}
-                    onPress={() => {
-                        navigation.navigate('Home');
-                    }}
-                />
-                <Text style={styles.title}>Carteira de Clientes</Text>
-            </View>
-            <View style={styles.field}>
-                <View style={{ justifyContent: 'space-around' }}>
-                    <Text style={styles.text}>Clientes na carteira</Text>
-                    <Text style={[styles.text, { fontSize: 20 }]}>{properties.total}</Text>
-                </View>
-                <View style={{ justifyContent: 'space-around' }}>
-                    <Text style={styles.text}>Ativos</Text>
-                    <Text style={[styles.text, { fontSize: 20 }]}>{properties.actives}</Text>
+                <Pressable
+                    accessibilityRole="button"
+                    accessibilityLabel="Voltar ao início"
+                    style={styles.backButton}
+                    onPress={() => navigation.navigate('Home')}
+                >
+                    <Icon name="arrow-back" color={colors.surface} size={24} />
+                </Pressable>
+                <View style={styles.titleGroup}>
+                    <Text style={styles.title}>Carteira de clientes</Text>
+                    <Text style={styles.subtitle}>Acompanhe seus relacionamentos</Text>
                 </View>
             </View>
-            <Divider />
-            <View style={styles.field}>
-                <View style={{ justifyContent: 'space-around' }}>
-                    <Text style={styles.text}>Próximos de inatividade</Text>
-                    <Text style={[styles.text, { fontSize: 20 }]}>{properties.preInactives}</Text>
-                </View>
-                <View style={{ justifyContent: 'space-around' }}>
-                    <Text style={styles.text}>Inativos</Text>
-                    <Text style={[styles.text, { fontSize: 20 }]}>{properties.inactives}</Text>
-                </View>
+            <View style={styles.statsGrid}>
+                {[
+                    { label: 'Na carteira', value: properties.total },
+                    { label: 'Ativos', value: properties.actives },
+                    { label: 'Próximos de inatividade', value: properties.preInactives },
+                    { label: 'Inativos', value: properties.inactives },
+                ].map((stat) => (
+                    <View key={stat.label} style={styles.statCard}>
+                        <Text style={styles.statValue}>{stat.value}</Text>
+                        <Text style={styles.statLabel}>{stat.label}</Text>
+                    </View>
+                ))}
             </View>
         </View>
-    );
-}
-
-interface Properties2 {
-    status: number;
-}
-
-function WalletHeader_(properties: Properties2) {
-    return properties.status >= 0 ? (
-        <Icon name="arrow-upward" color={colors.success} size={18} />
-    ) : (
-        <Icon name="arrow-downward" color={colors.danger} size={18} />
     );
 }

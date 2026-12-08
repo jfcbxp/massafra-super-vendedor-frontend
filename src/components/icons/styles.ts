@@ -1,19 +1,20 @@
 import { StyleSheet } from 'react-native';
 import { colors } from '../../theme/colors';
+import { radii, spacing } from '../../theme/tokens';
 
 export const IconsStyles = StyleSheet.create({
     icons: {
         flexDirection: 'row',
         position: 'relative',
         right: 0,
-        gap: 32,
+        gap: spacing.lg,
     },
     icon: {
         alignItems: 'center',
         justifyContent: 'center',
         backgroundColor: colors.primary,
-        padding: 8,
-        borderRadius: 4,
+        padding: spacing.xs,
+        borderRadius: radii.sm,
         zIndex: 99,
     },
 });

@@ -1,21 +1,29 @@
 import { StyleSheet } from 'react-native';
 import { colors } from '../../theme/colors';
+import { fontSizes, radii, spacing } from '../../theme/tokens';
 
 export const ContainerStyles = StyleSheet.create({
     container: {
         flex: 1,
         width: '100%',
-        padding: '2.5%',
-        borderTopLeftRadius: 18,
-        borderTopRightRadius: 18,
+        padding: spacing.md,
+        borderRadius: radii.lg,
         borderWidth: 1,
         borderColor: colors.border,
         backgroundColor: colors.surface,
     },
+    header: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+        marginBottom: spacing.sm,
+    },
     title: {
-        fontSize: 18,
+        fontSize: fontSizes.title,
         fontFamily: 'Inter_700Bold',
         color: colors.primary,
-        marginBottom: '2.5%',
+    },
+    scrollContent: {
+        paddingBottom: spacing.sm,
     },
 });

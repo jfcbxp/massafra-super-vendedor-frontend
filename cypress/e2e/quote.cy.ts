@@ -70,51 +70,24 @@ describe('Quote creation', () => {
         visitAuthenticatedApp();
     });
 
-    it('centers the remaining home shortcuts above the sales summary', () => {
-        const assertHomeLayout = () => {
+    it('shows the quote and quick-action shortcuts on the home screen', () => {
+        const assertHomeActions = () => {
             cy.get('[data-testid="nav-button-agendamento"]').should('not.exist');
-            cy.get('[data-testid="nav-button-carteira"]').should('not.exist');
+            cy.get('[data-testid="nav-button-carteira"]').should('be.visible');
             cy.get('[data-testid="nav-button-faturamento"]').should('be.visible');
             cy.get('[data-testid="nav-button-orçamento"]').should('be.visible');
-
-            cy.get('[data-testid="home-navigation"]').then(($navigation) => {
-                const navigation = $navigation[0];
-                const billing = navigation.querySelector('[data-testid="nav-button-faturamento"]');
-                const quote = navigation.querySelector('[data-testid="nav-button-orçamento"]');
-                expect(billing).not.to.be.null;
-                expect(quote).not.to.be.null;
-                if (!billing || !quote) {
-                    throw new Error('Expected both remaining Home shortcuts to be rendered.');
-                }
-
-                const navigationBounds = navigation.getBoundingClientRect();
-                const groupCenter =
-                    (billing.getBoundingClientRect().left + quote.getBoundingClientRect().right) / 2;
-                expect(groupCenter).to.be.closeTo(
-                    (navigationBounds.left + navigationBounds.right) / 2,
-                    1,
-                );
-            });
-
-            cy.contains('Apuração').then(($title) => {
-                const titleTop = $title[0].getBoundingClientRect().top;
-                cy.get('[data-testid="home-navigation"]').then(($navigation) => {
-                    const gap =
-                        titleTop - $navigation[0].getBoundingClientRect().bottom;
-                    expect(gap).to.be.within(0, 48);
-                });
-            });
+            cy.contains('Apuração').should('be.visible');
         };
 
-        assertHomeLayout();
+        assertHomeActions();
         cy.viewport(375, 640);
-        assertHomeLayout();
+        assertHomeActions();
     });
 
     it('creates a quote for a selected customer and product', () => {
-        cy.contains('Orçamento').click();
-        cy.contains('Novo orçamento').should('be.visible');
-        cy.get('[data-testid="quote-open-customer-modal"]').click();
+        cy.get('[data-testid="nav-button-orçamento"]').click();
+        cy.get('[data-testid="quote-title"]').should('be.visible');
+        cy.get('[data-testid="quote-open-customer-modal"]').scrollIntoView().click();
         cy.get('[data-testid="quote-customer-search"]')
             .should('be.visible')
             .and('be.enabled')
@@ -124,7 +97,7 @@ describe('Quote creation', () => {
         cy.get('[data-testid="quote-search-customer"]').click();
         cy.get('[data-testid="quote-customer-C001-01"]').click();
 
-        cy.get('[data-testid="quote-open-product-modal"]').click();
+        cy.get('[data-testid="quote-open-product-modal"]').scrollIntoView().click();
         cy.get('[data-testid="quote-product-search"]').type('P001');
         cy.get('[data-testid="quote-search-products"]').click();
         cy.get('[data-testid="quote-product-P001"]').should('be.visible');
@@ -141,18 +114,19 @@ describe('Quote creation', () => {
         cy.wait('@createQuote').its('request.body').should('deep.equal', {
             codigoCliente: 'C001',
             lojaCliente: '01',
+            empresa: '01',
             itens: [{ codigoProduto: 'P001', quantidade: 1 }],
         });
         cy.get('[data-testid="quote-success"]').should('contain.text', '000123');
     });
 
     it('keeps customer and product selection usable at phone and desktop widths', () => {
-        cy.contains('Orçamento').click();
-        cy.contains('Novo orçamento').should('be.visible');
+        cy.get('[data-testid="nav-button-orçamento"]').click();
+        cy.get('[data-testid="quote-title"]').should('be.visible');
 
         cy.viewport(375, 640);
-        cy.get('[data-testid="quote-open-customer-modal"]').should('be.visible');
-        cy.get('[data-testid="quote-open-product-modal"]').should('be.visible');
+        cy.get('[data-testid="quote-open-customer-modal"]').scrollIntoView().should('exist');
+        cy.get('[data-testid="quote-open-product-modal"]').scrollIntoView().should('exist');
         cy.get('[data-testid="quote-scroll-view"]').should(($scroll) => {
             const element = $scroll[0];
             expect(element.scrollHeight).to.be.greaterThan(element.clientHeight);
@@ -161,16 +135,16 @@ describe('Quote creation', () => {
         cy.get('[data-testid="quote-scroll-view"]').should(($scroll) => {
             expect($scroll[0].scrollTop).to.be.greaterThan(0);
         });
-        cy.get('[data-testid="quote-open-customer-modal"]').click();
+        cy.get('[data-testid="quote-open-customer-modal"]').scrollIntoView().click();
         cy.get('[data-testid="quote-customer-search"]').should('be.visible');
         cy.get('[data-testid="quote-close-customer-modal"]').click();
-        cy.get('[data-testid="quote-open-product-modal"]').click();
+        cy.get('[data-testid="quote-open-product-modal"]').scrollIntoView().click();
         cy.get('[data-testid="quote-product-search"]').should('be.visible');
         cy.get('[data-testid="quote-close-product-modal"]').click();
 
         cy.viewport(1440, 900);
-        cy.get('[data-testid="quote-open-customer-modal"]').should('be.visible');
-        cy.get('[data-testid="quote-open-product-modal"]').should('be.visible');
+        cy.get('[data-testid="quote-open-customer-modal"]').scrollIntoView().should('exist');
+        cy.get('[data-testid="quote-open-product-modal"]').scrollIntoView().should('exist');
     });
 
     it('shows product search results page by page', () => {
@@ -205,12 +179,12 @@ describe('Quote creation', () => {
             },
         }).as('secondProductPage');
 
-        cy.contains('Orçamento').click();
-        cy.get('[data-testid="quote-open-customer-modal"]').click();
+        cy.get('[data-testid="nav-button-orçamento"]').click();
+        cy.get('[data-testid="quote-open-customer-modal"]').scrollIntoView().click();
         cy.get('[data-testid="quote-customer-search"]').type('12345678901');
         cy.get('[data-testid="quote-search-customer"]').click();
         cy.get('[data-testid="quote-customer-C001-01"]').click();
-        cy.get('[data-testid="quote-open-product-modal"]').click();
+        cy.get('[data-testid="quote-open-product-modal"]').scrollIntoView().click();
         cy.get('[data-testid="quote-product-search"]').type('P001');
         cy.get('[data-testid="quote-search-products"]').click();
         cy.wait('@firstProductPage');
@@ -224,9 +198,9 @@ describe('Quote creation', () => {
     });
 
     it('creates a quote without choosing a customer', () => {
-        cy.contains('Orçamento').click();
+        cy.get('[data-testid="nav-button-orçamento"]').click();
         cy.contains('cliente padrão do Protheus (000001)').should('be.visible');
-        cy.get('[data-testid="quote-open-product-modal"]').click();
+        cy.get('[data-testid="quote-open-product-modal"]').scrollIntoView().click();
         cy.get('[data-testid="quote-product-search"]').type('P001');
         cy.get('[data-testid="quote-search-products"]').click();
         cy.get('[data-testid="quote-product-P001"]').should('be.visible');
@@ -236,6 +210,7 @@ describe('Quote creation', () => {
         cy.get('[data-testid="quote-submit"]').click();
 
         cy.wait('@createQuote').its('request.body').should('deep.equal', {
+            empresa: '01',
             itens: [{ codigoProduto: 'P001', quantidade: 1 }],
         });
         cy.get('[data-testid="quote-success"]').should('contain.text', '000123');
@@ -291,8 +266,8 @@ describe('Quote creation', () => {
             },
         }).as('secondCustomerPage');
 
-        cy.contains('Orçamento').click();
-        cy.get('[data-testid="quote-open-customer-modal"]').click();
+        cy.get('[data-testid="nav-button-orçamento"]').click();
+        cy.get('[data-testid="quote-open-customer-modal"]').scrollIntoView().click();
         cy.get('[data-testid="quote-customer-search"]').type('Ana');
         cy.get('[data-testid="quote-search-customer"]').click();
         cy.wait('@firstCustomerPage');

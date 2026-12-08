@@ -1,11 +1,13 @@
 import { StyleSheet } from 'react-native';
+import { colors } from '../../../theme/colors';
+import { radii, spacing } from '../../../theme/tokens';
 
 export const FloatingButtonStyles = StyleSheet.create({
     button: {
         position: 'absolute',
-        top: 16,
-        right: 16,
-        borderRadius: 90,
-        backgroundColor: 'white',
+        top: spacing.sm,
+        right: spacing.sm,
+        borderRadius: radii.pill,
+        backgroundColor: colors.surface,
     },
 });

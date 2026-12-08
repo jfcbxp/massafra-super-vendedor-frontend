@@ -1,5 +1,6 @@
 import { StyleSheet } from 'react-native';
 import { colors } from '../../theme/colors';
+import { fontSizes, radii, spacing } from '../../theme/tokens';
 
 export const VerticalBarStyles = StyleSheet.create({
     container: {
@@ -8,19 +9,20 @@ export const VerticalBarStyles = StyleSheet.create({
     },
     bar: {
         width: 16,
-        borderRadius: 8,
+        borderRadius: radii.pill,
         backgroundColor: colors.brandOrange,
-        marginHorizontal: 8,
+        marginHorizontal: spacing.xs,
+        overflow: 'hidden',
     },
     selected: {
         width: 16,
         height: '100%',
-        borderRadius: 8,
+        borderRadius: radii.pill,
         backgroundColor: colors.brandYellow,
     },
     title: {
-        fontSize: 12,
+        fontSize: fontSizes.caption,
         fontFamily: 'Inter_500Medium',
-        color: 'white',
+        color: colors.surface,
     },
 });

@@ -3,7 +3,6 @@ export interface Wallet {
     codigo: string;
     empresa: string;
     situacao: string;
-    ultimoAgendamento: string;
     codigoVendedor: string;
     codigoCliente: string;
     lojaCliente: string;

@@ -35,12 +35,15 @@ export default function SignIn({ navigation }: Properties) {
 
     return (
         <View style={styles.container}>
-            <View style={{ marginBottom: 32 }}>
-                <Image source={require('../../assets/massafra-mark.png')} style={{ width: 88, height: 88 }} />
-                <Text style={styles.title}>Olá,</Text>
-                <Text style={styles.title}>seja bem-vindo(a).</Text>
-            </View>
-            <View style={{ marginBottom: 40 }}>
+            <View style={styles.content}>
+                <View style={styles.brand}>
+                    <View style={styles.logoWrap}>
+                        <Image source={require('../../assets/massafra-mark.png')} style={styles.logo} />
+                    </View>
+                    <Text style={styles.title}>Olá, vendedor</Text>
+                    <Text style={styles.subtitle}>Entre para acessar seu painel Massafra.</Text>
+                </View>
+                <View style={styles.formCard}>
                 <CodeInput value={code} onChangeText={setCode} />
                 <PasswordInput value={password} onChangeText={setPassword} />
                 <Text style={styles.label}>Loja</Text>
@@ -54,13 +57,14 @@ export default function SignIn({ navigation }: Properties) {
                     testID="company-picker"
                 />
                 <Button
-                    title="ENTRAR"
+                    title="Entrar"
                     disabled={code.length !== 6 || !password || !company}
                     onPress={signIn}
                 />
+                </View>
+                <Text style={styles.support}>Precisa de acesso? Solicite ao setor de T.I.</Text>
             </View>
-            <Text style={styles.text}>Solicite seu acesso ao setor de T.I</Text>
-            <StatusBar barStyle="light-content" />
+            <StatusBar barStyle="dark-content" />
         </View>
     );
 }

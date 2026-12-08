@@ -1,15 +1,15 @@
 import { StyleSheet } from 'react-native';
 import { colors } from '../../../theme/colors';
+import { fontSizes, spacing } from '../../../theme/tokens';
 
 export const CommandLinkStyles = StyleSheet.create({
     text: {
         width: '100%',
-        height: 40,
-        fontSize: 16,
+        minHeight: 48,
+        fontSize: fontSizes.bodyLarge,
         fontFamily: 'Inter_700Bold',
-        letterSpacing: 0.25,
         color: colors.primary,
         textAlign: 'center',
-        marginBottom: 40,
+        marginBottom: spacing.xl,
     },
 });

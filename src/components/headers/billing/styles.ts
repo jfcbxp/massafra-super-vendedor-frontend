@@ -1,24 +1,43 @@
 import { StyleSheet } from 'react-native';
 import { colors } from '../../../theme/colors';
+import { contentWidth, fontSizes, lineHeights, radii, spacing } from '../../../theme/tokens';
 
 export const BillingHeaderStyles = StyleSheet.create({
     container: {
         flex: 1,
-        maxWidth: 550,
         width: '100%',
+        maxWidth: contentWidth,
+        justifyContent: 'flex-end',
     },
     head: {
+        minHeight: 64,
         flexDirection: 'row',
         alignItems: 'center',
-        padding: '5%',
+        gap: spacing.sm,
+        paddingBottom: spacing.xs,
     },
-    field: {
-        flex: 3,
+    backButton: {
+        width: 48,
+        height: 48,
+        alignItems: 'center',
+        justifyContent: 'center',
+        borderRadius: radii.pill,
+        backgroundColor: 'rgba(255,255,255,0.12)',
+    },
+    titleGroup: {
+        flex: 1,
+        gap: spacing.xs,
     },
     title: {
-        fontSize: 24,
+        fontSize: fontSizes.heading,
+        lineHeight: lineHeights.heading,
         fontFamily: 'Inter_700Bold',
         color: colors.surface,
-        marginLeft: '2.5%',
+    },
+    subtitle: {
+        fontSize: fontSizes.caption,
+        lineHeight: lineHeights.body,
+        fontFamily: 'Inter_400Regular',
+        color: 'rgba(255,255,255,0.78)',
     },
 });

@@ -1,68 +1,83 @@
-import { Dimensions, StyleSheet } from 'react-native';
+import { StyleSheet } from 'react-native';
 import { colors } from '../../theme/colors';
+import { contentWidth, fontSizes, radii, spacing } from '../../theme/tokens';
 
 export const BillingStyles = StyleSheet.create({
     container: {
         flex: 1,
-        maxHeight: Dimensions.get('window').height,
         backgroundColor: colors.background,
     },
     top: {
-        flex: 0.5,
+        flex: 0.65,
         backgroundColor: colors.primary,
-        paddingHorizontal: '2.5%',
+        paddingHorizontal: spacing.md,
         alignItems: 'center',
-        justifyContent: 'center',
+        justifyContent: 'flex-end',
+        paddingBottom: spacing.sm,
+        borderBottomLeftRadius: radii.lg,
+        borderBottomRightRadius: radii.lg,
     },
     bottom: {
-        flex: 1.3,
-        paddingHorizontal: '2.5%',
+        flex: 1.35,
+        minHeight: 0,
+        paddingHorizontal: spacing.md,
+        paddingTop: spacing.sm,
         alignItems: 'center',
-        justifyContent: 'center',
+        justifyContent: 'flex-start',
     },
     overview: {
-        flex: 0.4,
+        minHeight: 96,
         flexDirection: 'row',
-        backgroundColor: colors.surface,
         alignItems: 'center',
-        justifyContent: 'space-around',
-        marginTop: '1.5%',
-        marginHorizontal: '2.5%',
-        marginBottom: '1.25%',
-        borderRadius: 8,
-        maxWidth: 550,
+        gap: spacing.sm,
+        padding: spacing.sm,
+        backgroundColor: colors.surface,
+        borderWidth: 1,
+        borderColor: colors.border,
+        borderRadius: radii.md,
+        marginBottom: spacing.xs,
+        maxWidth: contentWidth,
         width: '100%',
     },
-    overview_box: {
+    overviewIconColumn: {
+        width: 48,
+        alignItems: 'center',
+    },
+    overviewIcon: {
+        width: 48,
+        height: 48,
+        alignItems: 'center',
+        justifyContent: 'center',
+        borderRadius: radii.pill,
+        backgroundColor: colors.accentLight,
+    },
+    overviewContent: {
         flex: 1,
+        gap: spacing.xs,
+    },
+    overview_box: {
         flexDirection: 'row',
         justifyContent: 'space-between',
     },
-    overview_inner_box: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        paddingRight: '2.5%',
-    },
     list: {
-        flex: 1.6,
-        margin: '1.5%',
-        maxWidth: 550,
+        flex: 1,
+        minHeight: 0,
+        marginTop: spacing.xs,
+        maxWidth: contentWidth,
         width: '100%',
     },
     overview_1: {
-        fontSize: 14,
+        fontSize: fontSizes.caption,
         fontFamily: 'Inter_500Medium',
         color: colors.textSecondary,
-        marginBottom: '2.5%',
     },
     overview_2: {
-        fontSize: 24,
+        fontSize: fontSizes.heading,
         fontFamily: 'Inter_700Bold',
         color: colors.primary,
     },
-    overview_3: {
-        fontSize: 14,
-        fontFamily: 'Inter_500Medium',
-        color: colors.success,
+    listContent: {
+        gap: spacing.xs,
+        paddingBottom: spacing.md,
     },
 });

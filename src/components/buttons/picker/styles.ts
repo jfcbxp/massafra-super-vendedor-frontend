@@ -1,18 +1,20 @@
 import { StyleSheet } from 'react-native';
 import { colors } from '../../../theme/colors';
+import { fontSizes, radii, spacing } from '../../../theme/tokens';
 
 export const PickerStyles = StyleSheet.create({
     picker: {
         backgroundColor: colors.surface,
-        marginBottom: 6,
-        paddingHorizontal: 16,
-        height: 40,
-        minHeight: 40,
-        borderWidth: 0,
-        borderRadius: 18,
+        marginBottom: spacing.xs,
+        paddingHorizontal: spacing.sm,
+        height: 48,
+        minHeight: 48,
+        borderWidth: 1,
+        borderColor: colors.border,
+        borderRadius: radii.md,
     },
     font: {
-        fontSize: 16,
+        fontSize: fontSizes.bodyLarge,
         fontFamily: 'Inter_700Bold',
         color: colors.text,
     },
@@ -23,21 +25,21 @@ export const PickerStyles = StyleSheet.create({
         backgroundColor: colors.surface,
         borderColor: colors.border,
         borderWidth: 1,
-        borderRadius: 12,
+        borderRadius: radii.md,
     },
     container: {
         backgroundColor: colors.surface,
         borderWidth: 2,
-        borderRadius: 8,
+        borderRadius: radii.md,
         borderColor: colors.primary,
-        paddingHorizontal: 16,
-        minHeight: 40,
+        paddingHorizontal: spacing.sm,
+        minHeight: 48,
     },
     button: {
         backgroundColor: colors.primary,
-        borderRadius: 8,
-        paddingHorizontal: 16,
-        paddingVertical: 8,
+        borderRadius: radii.md,
+        paddingHorizontal: spacing.sm,
+        paddingVertical: spacing.xs,
     },
     buttonText: {
         color: colors.surface,

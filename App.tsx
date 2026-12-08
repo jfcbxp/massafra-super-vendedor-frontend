@@ -1,16 +1,24 @@
 ﻿import { NavigationContainer } from '@react-navigation/native';
-import { Platform, StatusBar, StyleSheet, SafeAreaView } from 'react-native';
+import { Platform, StyleSheet, SafeAreaView } from 'react-native';
 import 'react-native-gesture-handler';
 import Provider from './src/context';
 import Routes from './src/routes';
-import { useFonts, Inter_500Medium, Inter_700Bold } from '@expo-google-fonts/inter';
+import {
+    useFonts,
+    Inter_400Regular,
+    Inter_500Medium,
+    Inter_600SemiBold,
+    Inter_700Bold,
+} from '@expo-google-fonts/inter';
 import * as Notifications from 'expo-notifications';
 import { SchedulableTriggerInputTypes } from 'expo-notifications';
 import { colors } from './src/theme/colors';
 
 export default function App() {
     let [fontsLoaded] = useFonts({
+        Inter_400Regular,
         Inter_500Medium,
+        Inter_600SemiBold,
         Inter_700Bold,
     });
     if (!fontsLoaded) {
@@ -42,7 +50,6 @@ export default function App() {
             <NavigationContainer>
                 <Provider>
                     <Routes />
-                    <StatusBar barStyle="light-content" />
                 </Provider>
             </NavigationContainer>
         </SafeAreaView>
@@ -52,7 +59,7 @@ export default function App() {
 const styles = StyleSheet.create({
     container: {
         flex: 1,
-        backgroundColor: colors.primaryDark,
+        backgroundColor: colors.background,
     },
 });
 

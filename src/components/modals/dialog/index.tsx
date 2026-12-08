@@ -16,7 +16,7 @@ export function Dialog(properties: Properties) {
                 <View style={styles.field}>
                     <Text style={styles.title}>{properties.title}</Text>
                     <Text style={styles.content}>{properties.content}</Text>
-                    <Button onPress={properties.dismiss} title="CONTINUAR" />
+                    <Button onPress={properties.dismiss} title="Continuar" />
                 </View>
             </View>
         </Modal>

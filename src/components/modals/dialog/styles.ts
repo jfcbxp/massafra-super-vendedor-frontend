@@ -1,27 +1,36 @@
 import { StyleSheet } from 'react-native';
 import { colors } from '../../../theme/colors';
+import { contentWidth, fontSizes, lineHeights, radii, spacing } from '../../../theme/tokens';
 
 export const DialogStyles = StyleSheet.create({
     container: {
         flex: 1,
         justifyContent: 'center',
-        backgroundColor: 'rgba(0, 0, 0, 0.8)',
+        padding: spacing.md,
+        backgroundColor: 'rgba(47, 41, 39, 0.56)',
     },
     field: {
-        marginHorizontal: '5%',
+        width: '100%',
+        maxWidth: contentWidth,
+        alignSelf: 'center',
         backgroundColor: colors.surface,
-        borderRadius: 18,
-        padding: '5%',
+        borderRadius: radii.lg,
+        borderWidth: 1,
+        borderColor: colors.border,
+        padding: spacing.md,
     },
     title: {
-        marginVertical: 8,
-        fontSize: 24,
-        fontWeight: 'bold',
+        marginBottom: spacing.xs,
+        fontSize: fontSizes.heading,
+        lineHeight: lineHeights.heading,
+        fontFamily: 'Inter_700Bold',
+        color: colors.text,
     },
     content: {
-        marginVertical: 8,
-        paddingHorizontal: '5%',
-        fontSize: 16,
-        textAlign: 'justify',
+        marginBottom: spacing.xs,
+        fontSize: fontSizes.bodyLarge,
+        lineHeight: lineHeights.body,
+        fontFamily: 'Inter_400Regular',
+        color: colors.textSecondary,
     },
 });

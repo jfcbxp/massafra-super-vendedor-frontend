@@ -36,7 +36,7 @@ describe('HTTP Service', () => {
 
   it('should create an axios instance with the correct base URL', () => {
     const client = http();
-    expect(client.defaults.baseURL).toBe('http://192.168.0.239:9191/super-vendedor');
+    expect(client.defaults.baseURL).toBe('http://192.168.2.247:9191/super-vendedor');
   });
 
   it('should set Content-Type header to application/json', () => {

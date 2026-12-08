@@ -2,14 +2,9 @@
   "home": {
     "header": {
       "title": "Massafra Super Vendedor",
-      "subtitle": "Gerencie sua carteira e agende atendimentos"
+      "subtitle": "Acompanhe sua carteira e seu desempenho"
     },
     "sections": [
-      {
-        "title": "Agendamentos",
-        "icon": "calendar",
-        "action": "/schedule"
-      },
       {
         "title": "Faturamento",
         "icon": "dollar-sign",

@@ -7,30 +7,30 @@ O Cypress foi configurado para rodar testes end-to-end contra a aplicação web 
 ## Estrutura de Arquivos
 
 ```
-cypress/
-├── cypress.config.js      # Configuração principal
-├── support/
-│   ├── e2e.ts            # Hook de suporte e comandos customizados
-│   └── commands.ts       # Comandos customizados
-├── e2e/
-│   ├── home.cy.ts        # Testes da tela Home
-│   ├── schedule.cy.ts    # Testes da tela de Agendamentos
-│   ├── billing.cy.ts     # Testes da tela de Faturamento
-│   └── wallet.cy.ts      # Testes da tela de Carteira
-└── fixtures/
-    ├── home.json         # Dados fixos para a tela Home
-    ├── schedule.json     # Dados fixos para Agendamentos
-    ├── billing.json      # Dados fixos para Faturamento
-    └── wallet.json       # Dados fixos para Carteira
+massafra-super-vendedor-frontend/
+├── cypress.config.ts
+└── cypress/
+    ├── support/
+    │   ├── e2e.ts
+    │   └── commands.ts
+    ├── e2e/
+    │   ├── home.cy.ts
+    │   ├── billing.cy.ts
+    │   ├── quote.cy.ts
+    │   └── wallet.cy.ts
+    └── fixtures/
+        ├── home.json
+        ├── billing.json
+        └── wallet.json
 ```
 
 ## Scripts Disponíveis
 
 | Comando | Descrição |
 |---------|-----------|
-| `npm run cypress:open:web` | Abre o Cypress Studio para testes no modo web |
+| `npm run cypress:open:web` | Abre a interface do Cypress no modo web |
 | `npm run cypress:run:web` | Roda todos os testes Cypress no modo web |
-| `npm run cypress:open` | Abre o Cypress Studio (padrão) |
+| `npm run cypress:open` | Abre a interface do Cypress (padrão) |
 | `npm run cypress:run` | Roda todos os testes Cypress |
 
 ## Executando os Testes
@@ -71,8 +71,7 @@ Adicione comandos customizados em `cypress/support/commands.ts` para simplificar
 
 ## Estrutura de Testes por Tela
 
-- **Home** (`home.cy.ts`): Testa navegação entre as telas Home, Agendamentos, Faturamento e Carteira.
-- **Agendamentos** (`schedule.cy.ts`): Testa listagem, confirmação e cancelamento de agendamentos.
+- **Home** (`home.cy.ts`): Testa navegação entre as telas Home, Faturamento e Carteira.
 - **Faturamento** (`billing.cy.ts`): Testa visualização de estatísticas, notas fiscais e status de pagamento.
 - **Carteira** (`wallet.cy.ts`): Testa visualização de cartões e histórico de transações.
 

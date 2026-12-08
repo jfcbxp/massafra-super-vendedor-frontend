@@ -301,7 +301,9 @@ export default function Quote({ navigation }: Properties) {
                         <Icon name="arrow-back" size={22} color={colors.surface} />
                     </Pressable>
                     <View style={styles.headerText}>
-                        <Text style={styles.headerTitle}>Novo orçamento</Text>
+                        <Text style={styles.headerTitle} testID="quote-title">
+                            Novo orçamento
+                        </Text>
                         <Text style={styles.headerSubtitle}>Monte sua proposta em poucos passos</Text>
                     </View>
                     <View style={styles.draftBadge}>

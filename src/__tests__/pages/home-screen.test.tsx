@@ -50,7 +50,7 @@ describe('Home Page', () => {
       const { getByText } = await render(<Home navigation={mockNavigation} route={mockRoute} />);
       expect(getByText('Carteira')).toBeTruthy();
       expect(getByText('Faturamento')).toBeTruthy();
-      expect(getByText('Orçamento')).toBeTruthy();
+      expect(getByText('Novo orçamento')).toBeTruthy();
     });
 
     it('should navigate to the wallet screen', async () => {

@@ -6,7 +6,6 @@ const makeWallet = (overrides: Partial<Wallet> = {}): Wallet => ({
   codigo: 'C001',
   empresa: 'Empresa A',
   situacao: 'Ativo',
-  ultimoAgendamento: '2024-01-15',
   codigoVendedor: 'V001',
   codigoCliente: 'C001',
   lojaCliente: 'Loja A',

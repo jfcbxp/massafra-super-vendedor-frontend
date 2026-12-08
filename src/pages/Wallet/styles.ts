@@ -26,6 +26,9 @@ export const WalletStyles = StyleSheet.create({
         justifyContent: 'flex-start',
     },
     overview: {
+        position: 'relative',
+        zIndex: 2,
+        elevation: 2,
         minHeight: 72,
         justifyContent: 'center',
         padding: spacing.xs,
@@ -42,5 +45,7 @@ export const WalletStyles = StyleSheet.create({
         minHeight: 0,
         width: '100%',
         maxWidth: contentWidth,
+        zIndex: 1,
+        elevation: 1,
     },
 });

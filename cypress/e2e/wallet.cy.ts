@@ -14,6 +14,13 @@ describe('Carteira web', () => {
         cy.contains('Ana Silva').should('be.visible');
     });
 
+    it('mantém o filtro da carteira acima dos cartões da lista', () => {
+        cy.viewport(375, 812);
+        cy.contains('Todos').click();
+        cy.contains('Aniversariantes do dia').click();
+        cy.contains('Aniversariantes do dia').should('be.visible');
+    });
+
     it('alinha os botões de contato apesar de nomes com comprimentos diferentes', () => {
         cy.viewport(375, 1400);
         cy.get('[data-testid="wallet-item"]').should('have.length', 3);
